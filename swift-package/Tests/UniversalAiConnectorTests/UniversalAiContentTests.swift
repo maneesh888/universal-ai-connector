@@ -173,6 +173,28 @@ final class UniversalAiContentTests: XCTestCase {
         }
     }
 
+    func testCanonicalDecoderRetainsSafeValidationCodeAndPath() throws {
+        let request = try contentRequest([.image(UniversalAiImageContent(mimeType: "image/png", data: Data([1])))])
+        let json = try request.toJson()
+        let cases = [
+            (json.replacingOccurrences(of: "\"contractVersion\":\"2\"", with: "\"contractVersion\":\"3\""),
+             "unsupported_contract_version", "/contractVersion"),
+            (json.replacingOccurrences(of: "\"type\":\"image\"", with: "\"type\":\"unknown\""),
+             "unsupported_content_kind", "/input/0/content/0/type"),
+            (json.replacingOccurrences(of: "AQ==", with: "AR=="),
+             "invalid_media_encoding", "/input/0/content/0/data"),
+        ]
+        for (wire, code, path) in cases {
+            XCTAssertThrowsError(try UniversalAiContentRequest.fromJson(wire)) { error in
+                guard let failure = error as? UniversalAiContractValidationError else {
+                    return XCTFail("Expected native contract validation error")
+                }
+                XCTAssertEqual(failure.code, code)
+                XCTAssertEqual(failure.path, path)
+            }
+        }
+    }
+
     func testPureTextRespondAndStreamMatchReleasedPipeline() async throws {
         let connector = UniversalAiConnector()
         defer { connector.close() }

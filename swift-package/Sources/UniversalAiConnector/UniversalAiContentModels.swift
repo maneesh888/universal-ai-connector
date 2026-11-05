@@ -200,7 +200,8 @@ public struct UniversalAiContentRequest: Sendable, Equatable,
     /// Decodes with the canonical Kotlin codec, retaining exact extension number tokens.
     public static func fromJson(_ json: String) throws -> Self {
         let result = AppleContentContractCodec().decode(json: json)
-        guard result.error == nil, let metadata = result.metadata, let tree = result.input else {
+        if let error = result.error { throw ContentValidation.codecFailure(error) }
+        guard let metadata = result.metadata, let tree = result.input else {
             throw ContentValidation.failure("invalid_content_request", "")
         }
         let input = try tree.values.map { value -> UniversalAiContentInput in
@@ -260,9 +261,7 @@ public struct UniversalAiContentRequest: Sendable, Equatable,
             target: target, input: [UniversalAiTextInput(role: .user, content: "_")],
             responseFormat: responseFormat, generation: generation, extensions: extensions
         )
-        do { try UniversalAiContractValidation.validateRequest(metadata) } catch {
-            throw ContentValidation.failure("invalid_content_request", "")
-        }
+        try UniversalAiContractValidation.validateRequest(metadata)
         let tree = AppleBridgeJsonArray(values: input.map { item in
             UniversalAiJsonValue.object(UniversalAiJsonObject([
                 "role": .string(item.role.rawValue),
@@ -270,7 +269,8 @@ public struct UniversalAiContentRequest: Sendable, Equatable,
             ])).toBridge()
         })
         let result = AppleContentContractCodec().encode(metadata: metadata.toBridge(), input: tree)
-        guard result.error == nil, result.json != nil, result.metadata != nil, result.input != nil else {
+        if let error = result.error { throw ContentValidation.codecFailure(error) }
+        guard result.json != nil, result.metadata != nil, result.input != nil else {
             throw ContentValidation.failure("invalid_content_request", "")
         }
         return result
@@ -286,6 +286,18 @@ private enum ContentValidation {
         guard supported else { throw failure("unsupported_media_type", "/mimeType") }
         guard !data.isEmpty else { throw failure("empty_media", "/data") }
         guard data.count <= 262_144 else { throw failure("media_too_large", "/data") }
+    }
+
+    static func codecFailure(_ error: AppleBridgeError) -> UniversalAiContractValidationError {
+        // The private canonical codec supplies fixed validation codes and structural paths only.
+        // No upstream error, request text, media or arbitrary error payload is copied.
+        let fields = error.metadata?.entries ?? []
+        guard error.category == "validation", error.code == "invalid_request",
+              let code = fields.first(where: { $0.name == "validationCode" })?.value as? AppleBridgeJsonString,
+              let path = fields.first(where: { $0.name == "path" })?.value as? AppleBridgeJsonString else {
+            return failure("invalid_content_request", "")
+        }
+        return failure(code.value, path.value)
     }
 
     static func fields(_ value: AppleBridgeJsonValue) throws -> [String: AppleBridgeJsonValue] {
