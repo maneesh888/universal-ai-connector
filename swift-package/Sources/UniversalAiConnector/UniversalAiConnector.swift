@@ -208,8 +208,23 @@ public final class UniversalAiConnector: @unchecked Sendable {
     ) async throws -> UniversalAiMediaCapabilitySnapshot {
         guard lifecycle.isOpen else { throw Self.closedError }
         try Task.checkCancellation()
-        return try UniversalAiMediaCapabilitySnapshot(target: target, readiness: hostReadiness,
-                                                       owner: mediaCapabilityScope, evidence: mediaEvidence)
+        do {
+            try UniversalAiContractValidation.validateProviderId(target.providerId.rawValue, path: "/target/providerId")
+            try UniversalAiContractValidation.validateModelId(target.modelId.rawValue, path: "/target/modelId")
+            let snapshot = try UniversalAiMediaCapabilitySnapshot(target: target, readiness: hostReadiness,
+                owner: mediaCapabilityScope, evidence: mediaEvidence)
+            try Task.checkCancellation()
+            return snapshot
+        } catch let failure as UniversalAiContractValidationError {
+            throw failure.requestConnectorError
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch let failure as UniversalAiConnectorError {
+            throw failure
+        } catch {
+            throw UniversalAiConnectorError(trustedCategory: .internal, code: .connectorFailure,
+                message: "Media capability lookup failed.")
+        }
     }
 
     /// Supply the latest host readiness and selection; snapshots from another client are invalid.

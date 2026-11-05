@@ -24,9 +24,15 @@ public struct UniversalAiMediaCapabilityEvidence: Sendable, Equatable {
 
     internal init(target: UniversalAiTarget, operation: UniversalAiMediaOperation,
                   readiness: UniversalAiMediaHostReadiness) throws {
-        let result = try AppleMediaCapabilityResolver().evidence(
-            target: target.toBridge(), operation: operation.rawValue, hostReadiness: readiness.rawValue
-        )
+        let result: AppleBridgeMediaCapabilityEvidence
+        do {
+            result = try AppleMediaCapabilityResolver().evidence(
+                target: target.toBridge(), operation: operation.rawValue, hostReadiness: readiness.rawValue
+            )
+        } catch {
+            throw UniversalAiConnectorError(trustedCategory: .internal, code: .connectorFailure,
+                message: "Media capability lookup failed.")
+        }
         self.modelEndpoint = Self.support(result.modelEndpoint)
         self.connector = Self.support(result.connector)
         self.hostReadiness = readiness

@@ -3,6 +3,52 @@ import XCTest
 @testable import UniversalAiConnector
 
 final class UniversalAiContentTests: XCTestCase {
+    func testCapabilityQueryRejectsInvalidTargetsBeforeBridgeWithNativeErrors() async throws {
+        let lookups = ContentLookupCounter()
+        let connector = UniversalAiConnector(testingHooks: UniversalAiConnectorTestingHooks(),
+            mediaEvidence: { _, _, _ in
+                lookups.increment()
+                throw NSError(domain: "private-bridge-marker", code: 1)
+            })
+        defer { connector.close() }
+        let cases = [("", "model", "/target/providerId", "invalid_provider_id"),
+                     ("INVALID", "model", "/target/providerId", "invalid_provider_id"),
+                     ("fixture", "", "/target/modelId", "invalid_model_id"),
+                     ("fixture", "private model", "/target/modelId", "invalid_model_id")]
+        for (provider, model, path, code) in cases {
+            let target = UniversalAiTarget(providerId: .init(rawValue: provider), modelId: .init(rawValue: model))
+            do { _ = try await connector.mediaCapabilities(for: target); XCTFail("Expected invalid target") }
+            catch let error as UniversalAiConnectorError {
+                XCTAssertEqual(error.category, .validation)
+                XCTAssertEqual(error.code, .invalidRequest)
+                XCTAssertEqual(error.metadata?.members["path"], .string(path))
+                XCTAssertEqual(error.metadata?.members["validationCode"], .string(code))
+                XCTAssertFalse(String(reflecting: error).contains("private model"))
+            } catch { XCTFail("Expected Swift-native connector error") }
+        }
+        XCTAssertEqual(lookups.value, 0)
+        let task = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            do { _ = try await connector.mediaCapabilities(for: contentTarget()); XCTFail("Expected cancellation") }
+            catch is CancellationError {} catch { XCTFail("Expected Swift cancellation") }
+        }
+        await task.value
+        XCTAssertEqual(lookups.value, 0)
+    }
+
+    func testCapabilityQueryRedactsUnexpectedForeignErrors() async throws {
+        let connector = UniversalAiConnector(testingHooks: UniversalAiConnectorTestingHooks(),
+            mediaEvidence: { _, _, _ in throw NSError(domain: "private-bridge-marker", code: 1) })
+        defer { connector.close() }
+        do { _ = try await connector.mediaCapabilities(for: contentTarget()); XCTFail("Expected query failure") }
+        catch let error as UniversalAiConnectorError {
+            XCTAssertEqual(error.category, .internal)
+            XCTAssertEqual(error.code, .connectorFailure)
+            XCTAssertEqual(error.message, "Media capability lookup failed.")
+            XCTAssertFalse(String(reflecting: error).contains("private-bridge-marker"))
+        } catch { XCTFail("Expected Swift-native connector error") }
+    }
+
     func testSelectedModelCapabilitiesStayConservativeAndBindSelectionReadinessAndClient() async throws {
         let first = UniversalAiConnector()
         let second = UniversalAiConnector()
