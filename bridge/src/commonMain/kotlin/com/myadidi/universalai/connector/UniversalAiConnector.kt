@@ -2,6 +2,9 @@
 
 package com.myadidi.universalai.connector
 
+import com.myadidi.universalai.connector.contract.UniversalAiContentPart
+import com.myadidi.universalai.connector.contract.UniversalAiTarget
+import com.myadidi.universalai.connector.contract.UniversalAiContentRequest
 import com.myadidi.universalai.connector.contract.ProviderId
 import com.myadidi.universalai.connector.contract.UniversalAiError
 import com.myadidi.universalai.connector.contract.UniversalAiErrorCategory
@@ -29,6 +32,7 @@ import kotlinx.coroutines.CompletableJob
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
@@ -56,8 +60,10 @@ import kotlin.native.HiddenFromObjC
 class UniversalAiConnector private constructor(
     private val engine: ConnectorEngine,
     private val transportLease: ConnectorResourceLease,
+    private val mediaEvidence: (UniversalAiTarget, UniversalAiMediaOperation, UniversalAiMediaHostReadiness) -> UniversalAiMediaCapabilityEvidence = ::currentMediaCapabilityEvidence,
 ) : AutoCloseable {
     private val closeSignal: CompletableJob = Job()
+    private val capabilityScope = Any()
 
     /** Creates a connector that owns its supported platform HTTP client and engine. */
     constructor() : this(defaultComponents())
@@ -90,10 +96,14 @@ class UniversalAiConnector private constructor(
         httpEngine: HttpClientEngine,
     ) : this(injectedEngineComponents(httpEngine, configuration))
 
-    internal constructor(engine: ConnectorEngine) :
+    internal constructor(
+        engine: ConnectorEngine,
+        mediaEvidence: (UniversalAiTarget, UniversalAiMediaOperation, UniversalAiMediaHostReadiness) -> UniversalAiMediaCapabilityEvidence = ::currentMediaCapabilityEvidence,
+    ) :
         this(
             engine = engine,
             transportLease = ConnectorResourceLease.none(),
+            mediaEvidence = mediaEvidence,
         )
 
     private constructor(components: ConnectorComponents) :
@@ -117,6 +127,77 @@ class UniversalAiConnector private constructor(
         } catch (failure: Throwable) {
             throw failure.toUniversalAiException()
         }
+
+    /** Typed request-family 2; media currently fails locally before engine/credential dispatch. */
+    suspend fun respond(request: UniversalAiContentRequest): UniversalAiResponse =
+        try {
+            runWhileOpen { engine.respond(prepareContent(request)) }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (failure: Throwable) {
+            throw failure.toUniversalAiException()
+        }
+
+    /** Keeps only lowered text or a sanitized error in the cold flow, never rejected media. */
+    fun stream(request: UniversalAiContentRequest): Flow<UniversalAiStreamEvent> {
+        val target = request.target
+        val operations = contentOperations(request)
+        val prepared = runCatching { prepareContent(request) }
+        return flow {
+            ensureOpen()
+            currentCoroutineContext().ensureActive()
+            checkMedia(target, operations)
+            emitAll(streamWhileOpen(engine.stream(prepared.getOrThrow())))
+        }.catch { failure ->
+            if (failure is CancellationException) throw failure
+            throw failure.toUniversalAiException()
+        }
+    }
+
+    /** No network or credential lookup. Refresh when the host's readiness or selection changes. */
+    suspend fun mediaCapabilities(
+        target: UniversalAiTarget,
+        hostReadiness: UniversalAiMediaHostReadiness = UniversalAiMediaHostReadiness.UNKNOWN,
+    ): UniversalAiMediaCapabilitySnapshot = runWhileOpen {
+        UniversalAiMediaCapabilitySnapshot(target, hostReadiness, capabilityScope, mediaEvidence)
+    }
+
+    /** Data-only validity check; callers supply their latest selection and readiness. */
+    fun isCurrent(
+        snapshot: UniversalAiMediaCapabilitySnapshot,
+        target: UniversalAiTarget,
+        hostReadiness: UniversalAiMediaHostReadiness,
+    ): Boolean {
+        if (!closeSignal.isActive || snapshot.owner !== capabilityScope || snapshot.target != target ||
+            snapshot.hostReadiness != hostReadiness) return false
+        val current = UniversalAiMediaCapabilitySnapshot(target, hostReadiness, capabilityScope, mediaEvidence)
+        return listOf(current.imageInput to snapshot.imageInput, current.audioInput to snapshot.audioInput,
+            current.audioTranscription to snapshot.audioTranscription, current.audioUnderstanding to snapshot.audioUnderstanding)
+            .all { (now, old) -> now.modelEndpoint == old.modelEndpoint && now.connector == old.connector &&
+                now.hostReadiness == old.hostReadiness }
+    }
+
+    private fun contentOperations(request: UniversalAiContentRequest): List<UniversalAiMediaOperation> =
+        request.input.flatMap { item -> item.content }.mapNotNull { part ->
+            when (part) {
+                is UniversalAiContentPart.Image -> UniversalAiMediaOperation.IMAGE_INPUT
+                is UniversalAiContentPart.Audio -> UniversalAiMediaOperation.AUDIO_INPUT
+                is UniversalAiContentPart.Text -> null
+            }
+        }.distinct()
+
+    private fun checkMedia(target: UniversalAiTarget,
+                           operations: List<UniversalAiMediaOperation>) {
+        // Never trust a cached UI snapshot. Prepared constructors establish byte readiness.
+        operations.forEach { operation ->
+            mediaEvidence(target, operation, UniversalAiMediaHostReadiness.READY).requireDispatchable()
+        }
+    }
+
+    private fun prepareContent(request: UniversalAiContentRequest): UniversalAiRequest {
+        checkMedia(request.target, contentOperations(request))
+        return request.toTextRequest()
+    }
 
     /** Lists a bounded model snapshot for one configured provider. */
     suspend fun listModels(providerId: ProviderId): UniversalAiModelListResult =

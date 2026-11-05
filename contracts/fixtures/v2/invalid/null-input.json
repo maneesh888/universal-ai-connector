@@ -1,0 +1,8 @@
+{
+  "contractVersion": "2",
+  "target": {
+    "providerId": "fixture",
+    "modelId": "selected"
+  },
+  "input": null
+}

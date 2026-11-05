@@ -24,11 +24,22 @@ internal val ANTHROPIC_PROVIDER_ID: ProviderId = ProviderId.of("anthropic")
 internal val OPENROUTER_PROVIDER_ID: ProviderId = ProviderId.of("openrouter")
 internal val OPENAI_COMPATIBLE_PROVIDER_ID: ProviderId = ProviderId.of("openai-compatible")
 
+/** Connector-path support, independent of an upstream model's advertised modalities. */
+internal val UNSUPPORTED_MEDIA_CAPABILITIES = arrayOf(
+    UniversalAiCapabilityName.ImageInput,
+    UniversalAiCapabilityName.AudioInput,
+    UniversalAiCapabilityName.AudioTranscription,
+    UniversalAiCapabilityName.AudioUnderstanding,
+).map { name ->
+    name to UniversalAiCapabilityDeclaration(support = UniversalAiCapabilitySupport.Unsupported)
+}.toTypedArray()
+
 internal val OPENAI_PROVIDER_CAPABILITY_PROFILE =
     UniversalAiProviderCapabilityProfile(
         providerId = OPENAI_PROVIDER_ID,
         capabilities =
             UniversalAiCapabilitySet.of(
+                *UNSUPPORTED_MEDIA_CAPABILITIES,
                 UniversalAiCapabilityName.StructuredOutput to
                     UniversalAiCapabilityDeclaration(
                         support = UniversalAiCapabilitySupport.Supported,
@@ -49,6 +60,7 @@ internal val OPENAI_PROVIDER_CAPABILITY_PROFILE =
 
 internal val OPENAI_UNKNOWN_MODEL_CAPABILITIES =
     UniversalAiCapabilitySet.of(
+                *UNSUPPORTED_MEDIA_CAPABILITIES,
         UniversalAiCapabilityName.StructuredOutput to
             UniversalAiCapabilityDeclaration(
                 support = UniversalAiCapabilitySupport.Unknown,
@@ -60,6 +72,7 @@ internal val ANTHROPIC_PROVIDER_CAPABILITY_PROFILE =
         providerId = ANTHROPIC_PROVIDER_ID,
         capabilities =
             UniversalAiCapabilitySet.of(
+                *UNSUPPORTED_MEDIA_CAPABILITIES,
                 UniversalAiCapabilityName.StructuredOutput to
                     UniversalAiCapabilityDeclaration(
                         support = UniversalAiCapabilitySupport.Supported,
@@ -81,6 +94,7 @@ internal val OPENROUTER_PROVIDER_CAPABILITY_PROFILE =
         providerId = OPENROUTER_PROVIDER_ID,
         capabilities =
             UniversalAiCapabilitySet.of(
+                *UNSUPPORTED_MEDIA_CAPABILITIES,
                 UniversalAiCapabilityName.StructuredOutput to
                     UniversalAiCapabilityDeclaration(
                         support = UniversalAiCapabilitySupport.Supported,
@@ -101,6 +115,7 @@ internal val OPENROUTER_PROVIDER_CAPABILITY_PROFILE =
 
 internal val OPENROUTER_UNKNOWN_MODEL_CAPABILITIES =
     UniversalAiCapabilitySet.of(
+                *UNSUPPORTED_MEDIA_CAPABILITIES,
         UniversalAiCapabilityName.StructuredOutput to
             UniversalAiCapabilityDeclaration(
                 support = UniversalAiCapabilitySupport.Unknown,
@@ -112,6 +127,7 @@ internal val OPENAI_COMPATIBLE_PROVIDER_CAPABILITY_PROFILE =
         providerId = OPENAI_COMPATIBLE_PROVIDER_ID,
         capabilities =
             UniversalAiCapabilitySet.of(
+                *UNSUPPORTED_MEDIA_CAPABILITIES,
                 UniversalAiCapabilityName.StructuredOutput to
                     UniversalAiCapabilityDeclaration(
                         support = UniversalAiCapabilitySupport.Unknown,
@@ -125,6 +141,7 @@ internal val OPENAI_COMPATIBLE_PROVIDER_CAPABILITY_PROFILE =
 
 internal val OPENAI_COMPATIBLE_UNKNOWN_MODEL_CAPABILITIES =
     UniversalAiCapabilitySet.of(
+                *UNSUPPORTED_MEDIA_CAPABILITIES,
         UniversalAiCapabilityName.StructuredOutput to
             UniversalAiCapabilityDeclaration(
                 support = UniversalAiCapabilitySupport.Unknown,
@@ -133,6 +150,7 @@ internal val OPENAI_COMPATIBLE_UNKNOWN_MODEL_CAPABILITIES =
 
 internal val ANTHROPIC_UNKNOWN_MODEL_CAPABILITIES =
     UniversalAiCapabilitySet.of(
+                *UNSUPPORTED_MEDIA_CAPABILITIES,
         UniversalAiCapabilityName.StructuredOutput to
             UniversalAiCapabilityDeclaration(
                 support = UniversalAiCapabilitySupport.Unknown,

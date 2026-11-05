@@ -1,0 +1,246 @@
+{
+  "manifestVersion": "1",
+  "contractVersion": "2",
+  "schemaId": "urn:universal-ai-connector:contract:v2:content-request",
+  "fixtures": [
+    {
+      "id": "text-minimal",
+      "path": "contracts/fixtures/v2/valid/text-minimal.json",
+      "expectedLayer": null,
+      "expectedCode": null
+    },
+    {
+      "id": "ordered-prepared-parts",
+      "path": "contracts/fixtures/v2/valid/ordered-prepared-parts.json",
+      "expectedLayer": null,
+      "expectedCode": null
+    },
+    {
+      "id": "future-fields-and-exact-extensions",
+      "path": "contracts/fixtures/v2/valid/future-fields-and-exact-extensions.json",
+      "expectedLayer": null,
+      "expectedCode": null
+    },
+    {
+      "id": "future-text-role",
+      "path": "contracts/fixtures/v2/valid/future-text-role.json",
+      "expectedLayer": null,
+      "expectedCode": null
+    },
+    {
+      "id": "future-major",
+      "path": "contracts/fixtures/v2/invalid/future-major.json",
+      "expectedLayer": "schema",
+      "expectedCode": null,
+      "expectedSchemaErrors": [
+        {
+          "keyword": "const",
+          "path": "/contractVersion"
+        }
+      ]
+    },
+    {
+      "id": "missing-major",
+      "path": "contracts/fixtures/v2/invalid/missing-major.json",
+      "expectedLayer": "schema",
+      "expectedCode": null,
+      "expectedSchemaErrors": [
+        {
+          "keyword": "required",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "id": "null-input",
+      "path": "contracts/fixtures/v2/invalid/null-input.json",
+      "expectedLayer": "schema",
+      "expectedCode": null,
+      "expectedSchemaErrors": [
+        {
+          "keyword": "type",
+          "path": "/input"
+        }
+      ]
+    },
+    {
+      "id": "empty-input",
+      "path": "contracts/fixtures/v2/invalid/empty-input.json",
+      "expectedLayer": "schema",
+      "expectedCode": null,
+      "expectedSchemaErrors": [
+        {
+          "keyword": "minItems",
+          "path": "/input"
+        }
+      ]
+    },
+    {
+      "id": "unknown-part",
+      "path": "contracts/fixtures/v2/invalid/unknown-part.json",
+      "expectedLayer": "schema",
+      "expectedCode": null,
+      "expectedSchemaErrors": [
+        {
+          "keyword": "const",
+          "path": "/input/0/content/0/type"
+        },
+        {
+          "keyword": "oneOf",
+          "path": "/input/0/content/0"
+        },
+        {
+          "keyword": "required",
+          "path": "/input/0/content/0"
+        }
+      ]
+    },
+    {
+      "id": "missing-text",
+      "path": "contracts/fixtures/v2/invalid/missing-text.json",
+      "expectedLayer": "schema",
+      "expectedCode": null,
+      "expectedSchemaErrors": [
+        {
+          "keyword": "const",
+          "path": "/input/0/content/0/type"
+        },
+        {
+          "keyword": "oneOf",
+          "path": "/input/0/content/0"
+        },
+        {
+          "keyword": "required",
+          "path": "/input/0/content/0"
+        }
+      ]
+    },
+    {
+      "id": "null-options",
+      "path": "contracts/fixtures/v2/invalid/null-options.json",
+      "expectedLayer": "schema",
+      "expectedCode": null,
+      "expectedSchemaErrors": [
+        {
+          "keyword": "type",
+          "path": "/generation"
+        }
+      ]
+    },
+    {
+      "id": "unsupported-mime",
+      "path": "contracts/fixtures/v2/invalid/unsupported-mime.json",
+      "expectedLayer": "schema",
+      "expectedCode": null,
+      "expectedSchemaErrors": [
+        {
+          "keyword": "const",
+          "path": "/input/0/content/1/type"
+        },
+        {
+          "keyword": "enum",
+          "path": "/input/0/content/1/mimeType"
+        },
+        {
+          "keyword": "oneOf",
+          "path": "/input/0/content/1"
+        },
+        {
+          "keyword": "required",
+          "path": "/input/0/content/1"
+        }
+      ]
+    },
+    {
+      "id": "reference-alongside-bytes",
+      "path": "contracts/fixtures/v2/invalid/reference-alongside-bytes.json",
+      "expectedLayer": "schema",
+      "expectedCode": null,
+      "expectedSchemaErrors": [
+        {
+          "keyword": "const",
+          "path": "/input/0/content/1/type"
+        },
+        {
+          "keyword": "enum",
+          "path": "/input/0/content/1/mimeType"
+        },
+        {
+          "keyword": "not",
+          "path": "/input/0/content/1"
+        },
+        {
+          "keyword": "oneOf",
+          "path": "/input/0/content/1"
+        },
+        {
+          "keyword": "required",
+          "path": "/input/0/content/1"
+        }
+      ]
+    },
+    {
+      "id": "unpaired-dimensions",
+      "path": "contracts/fixtures/v2/invalid/unpaired-dimensions.json",
+      "expectedLayer": "schema",
+      "expectedCode": null,
+      "expectedSchemaErrors": [
+        {
+          "keyword": "const",
+          "path": "/input/0/content/1/type"
+        },
+        {
+          "keyword": "enum",
+          "path": "/input/0/content/1/mimeType"
+        },
+        {
+          "keyword": "not",
+          "path": "/input/0/content/1"
+        },
+        {
+          "keyword": "oneOf",
+          "path": "/input/0/content/1"
+        },
+        {
+          "keyword": "required",
+          "path": "/input/0/content/1"
+        }
+      ]
+    },
+    {
+      "id": "bad-base64",
+      "path": "contracts/fixtures/v2/invalid/bad-base64.json",
+      "expectedLayer": "semantic",
+      "expectedCode": "invalid_media_encoding",
+      "expectedPath": "/input/0/content/1/data"
+    },
+    {
+      "id": "noncanonical-base64",
+      "path": "contracts/fixtures/v2/invalid/noncanonical-base64.json",
+      "expectedLayer": "semantic",
+      "expectedCode": "invalid_media_encoding",
+      "expectedPath": "/input/0/content/1/data"
+    },
+    {
+      "id": "empty-media",
+      "path": "contracts/fixtures/v2/invalid/empty-media.json",
+      "expectedLayer": "semantic",
+      "expectedCode": "empty_media",
+      "expectedPath": "/input/0/content/1/data"
+    },
+    {
+      "id": "media-role-rejected",
+      "path": "contracts/fixtures/v2/invalid/media-role-rejected.json",
+      "expectedLayer": "semantic",
+      "expectedCode": "unsupported_media_role",
+      "expectedPath": "/input/0/role"
+    },
+    {
+      "id": "blank-text",
+      "path": "contracts/fixtures/v2/invalid/blank-text.json",
+      "expectedLayer": "semantic",
+      "expectedCode": "blank_input_content",
+      "expectedPath": "/input/0/content/0/text"
+    }
+  ]
+}

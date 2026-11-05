@@ -1,0 +1,30 @@
+{
+  "contractVersion": "2",
+  "target": {
+    "providerId": "fixture",
+    "modelId": "selected"
+  },
+  "input": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Synthetic fixture",
+          "futureIgnored": []
+        }
+      ],
+      "futureIgnored": 1
+    }
+  ],
+  "futureIgnored": true,
+  "extensions": {
+    "com.example.fixture": {
+      "number": 9007199254740993,
+      "list": [
+        null,
+        false
+      ]
+    }
+  }
+}

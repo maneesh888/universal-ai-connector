@@ -1,0 +1,17 @@
+{
+  "target": {
+    "providerId": "fixture",
+    "modelId": "selected"
+  },
+  "input": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Synthetic fixture"
+        }
+      ]
+    }
+  ]
+}

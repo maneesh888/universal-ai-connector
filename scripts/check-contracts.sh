@@ -79,6 +79,9 @@ verify_provider_neutral_public_surfaces() {
     "$ROOT/bridge/src/commonMain/kotlin/com/myadidi/universalai/connector/UniversalAiConnector.kt"
     "$ROOT/swift-package/Sources/UniversalAiConnector/UniversalAiConnector.swift"
     "$ROOT/swift-package/Sources/UniversalAiConnector/UniversalAiConnectorModels.swift"
+    "$ROOT/bridge/src/commonMain/kotlin/com/myadidi/universalai/connector/UniversalAiMediaCapabilities.kt"
+    "$ROOT/swift-package/Sources/UniversalAiConnector/UniversalAiContentModels.swift"
+    "$ROOT/swift-package/Sources/UniversalAiConnector/UniversalAiMediaCapabilities.swift"
   )
 
   if ! command -v rg >/dev/null 2>&1; then

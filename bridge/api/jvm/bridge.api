@@ -8,8 +8,13 @@ public final class com/myadidi/universalai/connector/UniversalAiConnector : java
 	public fun <init> (Lio/ktor/client/engine/HttpClientEngine;)V
 	public fun close ()V
 	public final fun getVersion ()Ljava/lang/String;
+	public final fun isCurrent (Lcom/myadidi/universalai/connector/UniversalAiMediaCapabilitySnapshot;Lcom/myadidi/universalai/connector/contract/UniversalAiTarget;Lcom/myadidi/universalai/connector/UniversalAiMediaHostReadiness;)Z
 	public final fun listModels-TBJU6P8 (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun mediaCapabilities (Lcom/myadidi/universalai/connector/contract/UniversalAiTarget;Lcom/myadidi/universalai/connector/UniversalAiMediaHostReadiness;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun mediaCapabilities$default (Lcom/myadidi/universalai/connector/UniversalAiConnector;Lcom/myadidi/universalai/connector/contract/UniversalAiTarget;Lcom/myadidi/universalai/connector/UniversalAiMediaHostReadiness;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun respond (Lcom/myadidi/universalai/connector/contract/UniversalAiContentRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun respond (Lcom/myadidi/universalai/connector/contract/UniversalAiRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun stream (Lcom/myadidi/universalai/connector/contract/UniversalAiContentRequest;)Lkotlinx/coroutines/flow/Flow;
 	public final fun stream (Lcom/myadidi/universalai/connector/contract/UniversalAiRequest;)Lkotlinx/coroutines/flow/Flow;
 }
 
@@ -30,6 +35,52 @@ public final class com/myadidi/universalai/connector/UniversalAiConnectorConfigu
 
 public final class com/myadidi/universalai/connector/UniversalAiConnectorConfiguration$Companion {
 	public final fun getEmpty ()Lcom/myadidi/universalai/connector/UniversalAiConnectorConfiguration;
+}
+
+public final class com/myadidi/universalai/connector/UniversalAiMediaCapabilityEvidence {
+	public final fun getConnector ()Lcom/myadidi/universalai/connector/contract/UniversalAiCapabilitySupportState;
+	public final fun getHostReadiness ()Lcom/myadidi/universalai/connector/UniversalAiMediaHostReadiness;
+	public final fun getModelEndpoint ()Lcom/myadidi/universalai/connector/contract/UniversalAiCapabilitySupportState;
+	public final fun getState ()Lcom/myadidi/universalai/connector/UniversalAiMediaCapabilityState;
+}
+
+public final class com/myadidi/universalai/connector/UniversalAiMediaCapabilitySnapshot {
+	public final fun getAudioInput ()Lcom/myadidi/universalai/connector/UniversalAiMediaCapabilityEvidence;
+	public final fun getAudioTranscription ()Lcom/myadidi/universalai/connector/UniversalAiMediaCapabilityEvidence;
+	public final fun getAudioUnderstanding ()Lcom/myadidi/universalai/connector/UniversalAiMediaCapabilityEvidence;
+	public final fun getHostReadiness ()Lcom/myadidi/universalai/connector/UniversalAiMediaHostReadiness;
+	public final fun getImageInput ()Lcom/myadidi/universalai/connector/UniversalAiMediaCapabilityEvidence;
+	public final fun getTarget ()Lcom/myadidi/universalai/connector/contract/UniversalAiTarget;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/myadidi/universalai/connector/UniversalAiMediaCapabilityState : java/lang/Enum {
+	public static final field NOT_READY Lcom/myadidi/universalai/connector/UniversalAiMediaCapabilityState;
+	public static final field SUPPORTED Lcom/myadidi/universalai/connector/UniversalAiMediaCapabilityState;
+	public static final field UNKNOWN Lcom/myadidi/universalai/connector/UniversalAiMediaCapabilityState;
+	public static final field UNSUPPORTED Lcom/myadidi/universalai/connector/UniversalAiMediaCapabilityState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/myadidi/universalai/connector/UniversalAiMediaCapabilityState;
+	public static fun values ()[Lcom/myadidi/universalai/connector/UniversalAiMediaCapabilityState;
+}
+
+public final class com/myadidi/universalai/connector/UniversalAiMediaHostReadiness : java/lang/Enum {
+	public static final field NOT_READY Lcom/myadidi/universalai/connector/UniversalAiMediaHostReadiness;
+	public static final field READY Lcom/myadidi/universalai/connector/UniversalAiMediaHostReadiness;
+	public static final field UNKNOWN Lcom/myadidi/universalai/connector/UniversalAiMediaHostReadiness;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/myadidi/universalai/connector/UniversalAiMediaHostReadiness;
+	public static fun values ()[Lcom/myadidi/universalai/connector/UniversalAiMediaHostReadiness;
+}
+
+public final class com/myadidi/universalai/connector/UniversalAiMediaOperation : java/lang/Enum {
+	public static final field AUDIO_INPUT Lcom/myadidi/universalai/connector/UniversalAiMediaOperation;
+	public static final field AUDIO_TRANSCRIPTION Lcom/myadidi/universalai/connector/UniversalAiMediaOperation;
+	public static final field AUDIO_UNDERSTANDING Lcom/myadidi/universalai/connector/UniversalAiMediaOperation;
+	public static final field IMAGE_INPUT Lcom/myadidi/universalai/connector/UniversalAiMediaOperation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/myadidi/universalai/connector/UniversalAiMediaOperation;
+	public static fun values ()[Lcom/myadidi/universalai/connector/UniversalAiMediaOperation;
 }
 
 public abstract class com/myadidi/universalai/connector/UniversalAiModelListResult {
@@ -223,6 +274,10 @@ public final class com/myadidi/universalai/connector/contract/UniversalAiCapabil
 }
 
 public final class com/myadidi/universalai/connector/contract/UniversalAiCapabilityName$Companion {
+	public final fun getAudioInput-FUU1Ic4 ()Ljava/lang/String;
+	public final fun getAudioTranscription-FUU1Ic4 ()Ljava/lang/String;
+	public final fun getAudioUnderstanding-FUU1Ic4 ()Ljava/lang/String;
+	public final fun getImageInput-FUU1Ic4 ()Ljava/lang/String;
 	public final fun getStreaming-FUU1Ic4 ()Ljava/lang/String;
 	public final fun getStructuredOutput-FUU1Ic4 ()Ljava/lang/String;
 	public final fun of-q1LOInI (Ljava/lang/String;)Ljava/lang/String;
@@ -302,6 +357,73 @@ public final class com/myadidi/universalai/connector/contract/UniversalAiComplet
 	public final fun getMaxOutputTokens-HqZTQUk ()Ljava/lang/String;
 	public final fun getStop-HqZTQUk ()Ljava/lang/String;
 	public final fun of-GFqJYMA (Ljava/lang/String;)Ljava/lang/String;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/myadidi/universalai/connector/contract/UniversalAiContentInput {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Ljava/util/List;
+	public final fun getRole-vpXlmGY ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class com/myadidi/universalai/connector/contract/UniversalAiContentPart {
+}
+
+public final class com/myadidi/universalai/connector/contract/UniversalAiContentPart$Audio : com/myadidi/universalai/connector/contract/UniversalAiContentPart {
+	public fun <init> (Ljava/lang/String;[BLjava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/String;[BLjava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()[B
+	public final fun getDurationMillis ()Ljava/lang/Long;
+	public final fun getMimeType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/myadidi/universalai/connector/contract/UniversalAiContentPart$Image : com/myadidi/universalai/connector/contract/UniversalAiContentPart {
+	public fun <init> (Ljava/lang/String;[BLjava/lang/Integer;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/String;[BLjava/lang/Integer;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()[B
+	public final fun getHeight ()Ljava/lang/Integer;
+	public final fun getMimeType ()Ljava/lang/String;
+	public final fun getWidth ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/myadidi/universalai/connector/contract/UniversalAiContentPart$Text : com/myadidi/universalai/connector/contract/UniversalAiContentPart {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/myadidi/universalai/connector/contract/UniversalAiContentPart$Text;
+	public static synthetic fun copy$default (Lcom/myadidi/universalai/connector/contract/UniversalAiContentPart$Text;Ljava/lang/String;ILjava/lang/Object;)Lcom/myadidi/universalai/connector/contract/UniversalAiContentPart$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/myadidi/universalai/connector/contract/UniversalAiContentRequest {
+	public static final field Companion Lcom/myadidi/universalai/connector/contract/UniversalAiContentRequest$Companion;
+	public fun <init> (Lcom/myadidi/universalai/connector/contract/UniversalAiTarget;Ljava/util/List;Lcom/myadidi/universalai/connector/contract/UniversalAiResponseFormat;Lcom/myadidi/universalai/connector/contract/UniversalAiGenerationParameters;Lcom/myadidi/universalai/connector/contract/extension/Extensions;)V
+	public synthetic fun <init> (Lcom/myadidi/universalai/connector/contract/UniversalAiTarget;Ljava/util/List;Lcom/myadidi/universalai/connector/contract/UniversalAiResponseFormat;Lcom/myadidi/universalai/connector/contract/UniversalAiGenerationParameters;Lcom/myadidi/universalai/connector/contract/extension/Extensions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContractVersion ()Ljava/lang/String;
+	public final fun getExtensions ()Lcom/myadidi/universalai/connector/contract/extension/Extensions;
+	public final fun getGeneration ()Lcom/myadidi/universalai/connector/contract/UniversalAiGenerationParameters;
+	public final fun getInput ()Ljava/util/List;
+	public final fun getResponseFormat ()Lcom/myadidi/universalai/connector/contract/UniversalAiResponseFormat;
+	public final fun getTarget ()Lcom/myadidi/universalai/connector/contract/UniversalAiTarget;
+	public fun hashCode ()I
+	public final fun toJson ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/myadidi/universalai/connector/contract/UniversalAiContentRequest$Companion {
+	public final fun fromJson (Ljava/lang/String;)Lcom/myadidi/universalai/connector/contract/UniversalAiContentRequest;
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 

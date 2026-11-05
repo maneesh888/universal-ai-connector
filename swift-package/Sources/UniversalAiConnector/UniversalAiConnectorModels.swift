@@ -210,11 +210,17 @@ public struct UniversalAiCapabilityName:
     }
 
     public static let streaming = Self(trustedRawValue: "streaming")
+    public static let imageInput = Self(trustedRawValue: "image_input")
+    public static let audioInput = Self(trustedRawValue: "audio_input")
+    public static let audioTranscription = Self(trustedRawValue: "audio_transcription")
+    public static let audioUnderstanding = Self(trustedRawValue: "audio_understanding")
     public static let structuredOutput =
         Self(trustedRawValue: "structured_output")
 
     public var isKnown: Bool {
         self == .streaming || self == .structuredOutput
+            || self == .imageInput || self == .audioInput
+            || self == .audioTranscription || self == .audioUnderstanding
     }
 }
 
