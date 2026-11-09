@@ -1,5 +1,7 @@
 package com.myadidi.universalai.connector.internal
 
+import com.myadidi.universalai.connector.contract.UniversalAiContentRequest
+import com.myadidi.universalai.connector.contract.unsupportedMediaException
 import com.myadidi.universalai.connector.contract.OutputId
 import com.myadidi.universalai.connector.contract.ProviderId
 import com.myadidi.universalai.connector.contract.ResponseId
@@ -26,6 +28,10 @@ internal interface ConnectorEngine {
     suspend fun respond(request: UniversalAiRequest): UniversalAiResponse
 
     fun stream(request: UniversalAiRequest): Flow<UniversalAiStreamEvent>
+
+    /** Experimental prepared-media seam. Adapters remain fail-closed unless explicitly implemented. */
+    suspend fun respond(request: UniversalAiContentRequest): UniversalAiResponse =
+        throw unsupportedMediaException()
 }
 
 internal class DeterministicConnectorEngine : ConnectorEngine {

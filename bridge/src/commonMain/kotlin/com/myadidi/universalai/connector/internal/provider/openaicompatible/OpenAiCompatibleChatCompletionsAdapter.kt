@@ -1,6 +1,9 @@
 package com.myadidi.universalai.connector.internal.provider.openaicompatible
 
 import com.myadidi.universalai.connector.UniversalAiProviderConfiguration
+import com.myadidi.universalai.connector.contract.UniversalAiContentPart
+import com.myadidi.universalai.connector.contract.UniversalAiContentRequest
+import com.myadidi.universalai.connector.contract.unsupportedMediaException
 import com.myadidi.universalai.connector.contract.ModelId
 import com.myadidi.universalai.connector.contract.OutputId
 import com.myadidi.universalai.connector.contract.RequestId
@@ -51,6 +54,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.decodeFromJsonElement
 
 internal class OpenAiCompatibleChatCompletionsAdapter(
@@ -94,7 +98,24 @@ internal class OpenAiCompatibleChatCompletionsAdapter(
             if (response.statusCode !in 200..299) {
                 throw providerFailure(response)
             }
-            translateSuccessfulResponse(request, response)
+            translateSuccessfulResponse(request.target, request.responseFormat, response)
+        }
+    }
+
+    /**
+     * P10 image experiment only. Normal client registrations still advertise unsupported media;
+     * this seam is reachable only through the internal proof harness with independent evidence.
+     * It does not enable image support for arbitrary OpenAI-compatible endpoints or models.
+     */
+    override suspend fun respond(request: UniversalAiContentRequest): UniversalAiResponse {
+        val wire = request.toExperimentalImageWire()
+        val transportRequest = transportRequest(
+            OPENAI_COMPATIBLE_WIRE_JSON.encodeToString(wire).encodeToByteArray(),
+            stream = false,
+        )
+        return transport.execute(transportRequest) { response ->
+            if (response.statusCode !in 200..299) throw providerFailure(response)
+            translateSuccessfulResponse(request.target, request.responseFormat, response)
         }
     }
 
@@ -148,12 +169,13 @@ internal class OpenAiCompatibleChatCompletionsAdapter(
     private fun transportRequest(
         request: UniversalAiRequest,
         stream: Boolean,
-    ): ConnectorTransportRequest {
+    ): ConnectorTransportRequest = transportRequest(
+        OPENAI_COMPATIBLE_WIRE_JSON.encodeToString(request.toOpenAiCompatibleWire(stream)).encodeToByteArray(),
+        stream,
+    )
+
+    private fun transportRequest(body: ByteArray, stream: Boolean): ConnectorTransportRequest {
         val credential = resolveCredential()
-        val body =
-            OPENAI_COMPATIBLE_WIRE_JSON
-                .encodeToString(request.toOpenAiCompatibleWire(stream))
-                .encodeToByteArray()
         return ConnectorTransportRequest(
             method = "POST",
             baseUrl = configuration.validatedBaseUrl,
@@ -232,7 +254,8 @@ internal class OpenAiCompatibleChatCompletionsAdapter(
     }
 
     private suspend fun translateSuccessfulResponse(
-        request: UniversalAiRequest,
+        target: UniversalAiTarget,
+        responseFormat: UniversalAiResponseFormat,
         response: ConnectorTransportResponse,
     ): UniversalAiResponse {
         val bytes = readBoundedBody(response.body)
@@ -261,7 +284,7 @@ internal class OpenAiCompatibleChatCompletionsAdapter(
             }
 
         return try {
-            wire.toCanonical(request = request, metadata = response.metadata)
+            wire.toCanonical(target, responseFormat, response.metadata)
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: UniversalAiException) {
@@ -325,6 +348,51 @@ internal class OpenAiCompatibleChatCompletionsAdapter(
     }
 }
 
+/** Restricted non-streaming, plain-text-answer image experiment; never drops unsupported parts. */
+private fun UniversalAiContentRequest.toExperimentalImageWire(): OpenAiCompatibleChatCompletionRequestWire {
+    if (target.providerId != OPENAI_COMPATIBLE_PROVIDER_ID ||
+        responseFormat != UniversalAiResponseFormat.PlainText || !extensions.isEmpty ||
+        input.any { it.role != UniversalAiInputRole.System && it.role != UniversalAiInputRole.User &&
+            it.role != UniversalAiInputRole.Assistant }) throw unsupportedMediaException()
+    val messages = input.map { item ->
+        OpenAiCompatibleMessageWire(item.role.rawValue, JsonArray(item.content.map { part ->
+            when (part) {
+                is UniversalAiContentPart.Text -> JsonObject(mapOf(
+                    "type" to JsonPrimitive("text"), "text" to JsonPrimitive(part.text),
+                ))
+                is UniversalAiContentPart.Image -> {
+                    // Signature checks reject obvious MIME spoofing, not all malformed images.
+                    // Full decoding, preprocessing and trusted dimensions remain host-owned.
+                    val bytes = part.bytes
+                    val validSignature = when (part.mimeType) {
+                        "image/png" -> bytes.size >= 8 && bytes.take(8) ==
+                            listOf(137, 80, 78, 71, 13, 10, 26, 10).map { it.toByte() }
+                        "image/jpeg" -> bytes.size >= 3 && bytes[0] == 0xff.toByte() &&
+                            bytes[1] == 0xd8.toByte() && bytes[2] == 0xff.toByte()
+                        else -> false
+                    }
+                    if (!validSignature) throw unsupportedMediaException()
+                    JsonObject(mapOf(
+                        "type" to JsonPrimitive("image_url"),
+                        "image_url" to JsonObject(mapOf(
+                            "url" to JsonPrimitive("data:${part.mimeType};base64,${part.encodedBytes()}"),
+                        )),
+                    ))
+                }
+                is UniversalAiContentPart.Audio -> throw unsupportedMediaException()
+            }
+        }))
+    }
+    return OpenAiCompatibleChatCompletionRequestWire(
+        model = target.modelId.rawValue,
+        messages = messages,
+        maxTokens = generation.maxOutputTokens,
+        temperature = generation.temperature,
+        topP = generation.topP,
+        stop = generation.stopSequences.takeIf { it.isNotEmpty() },
+    )
+}
+
 private fun UniversalAiRequest.toOpenAiCompatibleWire(
     stream: Boolean,
 ):
@@ -335,7 +403,7 @@ private fun UniversalAiRequest.toOpenAiCompatibleWire(
             input.map { item ->
                 OpenAiCompatibleMessageWire(
                     role = item.role.rawValue,
-                    content = item.content,
+                    content = JsonPrimitive(item.content),
                 )
             },
         stream = stream,
@@ -364,6 +432,12 @@ private fun UniversalAiResponseFormat.toOpenAiCompatibleWireOrNull():
 internal fun OpenAiCompatibleChatCompletionResponseWire.toCanonical(
     request: UniversalAiRequest,
     metadata: ConnectorResponseMetadata,
+): UniversalAiResponse = toCanonical(request.target, request.responseFormat, metadata)
+
+private fun OpenAiCompatibleChatCompletionResponseWire.toCanonical(
+    target: UniversalAiTarget,
+    responseFormat: UniversalAiResponseFormat,
+    metadata: ConnectorResponseMetadata,
 ): UniversalAiResponse {
     if (error != null) {
         throw providerResponseFailure(metadata)
@@ -371,7 +445,7 @@ internal fun OpenAiCompatibleChatCompletionResponseWire.toCanonical(
     requireWire(objectType == "chat.completion")
     val responseId = ResponseId.of(requireWireValue(id))
     val responseModel = ModelId.of(requireWireValue(model))
-    requireWire(responseModel == request.target.modelId)
+    requireWire(responseModel == target.modelId)
     val choice = requireWireValue(choices).singleOrNull() ?: throw malformedResponse()
     if (choice.error != null) {
         throw providerResponseFailure(metadata)
@@ -394,18 +468,18 @@ internal fun OpenAiCompatibleChatCompletionResponseWire.toCanonical(
     return UniversalAiResponse(
         id = responseId,
         requestId = metadata.requestId.toCanonicalRequestIdOrNull(),
-        target = request.target,
-        outputs = listOf(text.toCanonicalOutput(request, responseId)),
+        target = target,
+        outputs = listOf(text.toCanonicalOutput(responseFormat, responseId)),
         usage = usage?.toCanonical(),
         completionReason = requireWireValue(choice.finishReason).toCanonicalCompletionReason(),
     )
 }
 
 private fun String.toCanonicalOutput(
-    request: UniversalAiRequest,
+    responseFormat: UniversalAiResponseFormat,
     responseId: ResponseId,
 ): UniversalAiOutput =
-    request.responseFormat.schema?.let { schema ->
+    responseFormat.schema?.let { schema ->
         val value =
             OpenAiStructuredOutput.parseAndValidate(
                 json = this,

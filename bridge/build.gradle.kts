@@ -208,6 +208,7 @@ jvmTestTask.configure {
     exclude("**/AnthropicLiveTest.class")
     exclude("**/OpenRouterLiveTest.class")
     exclude("**/GatewayLiveTest.class")
+    exclude("**/LocalImagePocTest.class")
 }
 
 tasks.register<Test>("openAiLiveTest") {
@@ -436,4 +437,17 @@ tasks.register<NativeNoticeInputs>("releaseNativeNoticeInputs") {
     }.let { providersList ->
         providersList[0].zip(providersList[1]) { first, second -> first + second }
     })
+}
+
+// Explicit, free, loopback-only experiment. Never part of quick/full or provider-live gates.
+tasks.register<Test>("localImagePocTest") {
+    group = "verification"
+    description = "Runs the opt-in synthetic image POC against one pinned installed local Ollama model."
+    dependsOn("jvmTestClasses")
+    testClassesDirs = jvmTestTask.get().testClassesDirs
+    classpath = jvmTestTask.get().classpath
+    include("**/LocalImagePocTest.class")
+    systemProperty("uac.localImagePoc.enabled", "true")
+    outputs.upToDateWhen { false }
+    outputs.doNotCacheIf("Local inference proof must execute and cannot be reused.") { true }
 }
