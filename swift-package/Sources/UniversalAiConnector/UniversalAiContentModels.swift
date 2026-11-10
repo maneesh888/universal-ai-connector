@@ -122,7 +122,7 @@ public struct UniversalAiContentInput: Sendable, Equatable,
         for part in content {
             switch part {
             case let .text(text):
-                guard text.unicodeScalars.contains(where: { !$0.properties.isWhitespace }) else {
+                guard ContentValidation.containsNonWhitespace(text) else {
                     throw ContentValidation.failure("blank_input_content", "/content")
                 }
                 textBytes += text.utf8.count
@@ -278,6 +278,18 @@ public struct UniversalAiContentRequest: Sendable, Equatable,
 }
 
 private enum ContentValidation {
+    static func containsNonWhitespace(_ text: String) -> Bool {
+        text.unicodeScalars.contains { scalar in
+            switch scalar.value {
+            case 0x0009...0x000D, 0x0020, 0x0085, 0x00A0, 0x1680,
+                 0x2000...0x200A, 0x2028...0x2029, 0x202F, 0x205F, 0x3000:
+                return false
+            default:
+                return true
+            }
+        }
+    }
+
     static func failure(_ code: String, _ path: String) -> UniversalAiContractValidationError {
         UniversalAiContractValidationError(code: code, path: path, message: "Content request validation failed.")
     }

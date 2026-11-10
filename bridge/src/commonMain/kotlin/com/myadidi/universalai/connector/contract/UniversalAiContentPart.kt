@@ -23,7 +23,7 @@ sealed class UniversalAiContentPart {
             contractRequire(text.isWellFormedContractUnicode(), "invalid_input_content", "/text") {
                 "Text must contain well-formed Unicode."
             }
-            contractRequire(text.isNotBlank(), "blank_input_content", "/text") {
+            contractRequire(text.containsContractNonWhitespace(), "blank_input_content", "/text") {
                 "Text must contain a non-whitespace character."
             }
             contractRequire(text.contractUtf8Size() <= MAX_INPUT_CONTENT_BYTES, "input_content_too_large", "/text") {

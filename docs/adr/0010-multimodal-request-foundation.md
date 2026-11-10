@@ -44,6 +44,8 @@ Initial conservative bounds are:
 
 - 64 input items and 64 total parts; every input contains at least one part;
 - nonblank, well-formed text, at most 256 KiB per part and per logical input after concatenation;
+  blank admission uses the fixed Unicode `White_Space` set, including U+0085, rather than a
+  platform-specific whitespace predicate;
 - nonempty image/audio data, at most 256 KiB per part;
 - at most 512 KiB aggregate raw media plus UTF-8 text;
 - image MIME labels `image/jpeg` and `image/png`; audio `audio/wav` and `audio/mpeg`;

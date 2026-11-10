@@ -99,6 +99,10 @@ class UniversalAiContentRequestTests {
 
     @Test
     fun constructorsRejectByteMimeRoleDimensionAndDurationViolations() {
+        val unicodeBlank = assertFailsWith<IllegalArgumentException> {
+            UniversalAiContentPart.Text("\u0085")
+        }
+        assertEquals("blank_input_content", unicodeBlank.contractSemanticExceptionOrNull()?.code)
         assertFailsWith<IllegalArgumentException> { UniversalAiContentPart.Image("image/unknown", byteArrayOf(1)) }
         assertFailsWith<IllegalArgumentException> { UniversalAiContentPart.Audio("audio/unknown", byteArrayOf(1)) }
         assertFailsWith<IllegalArgumentException> { UniversalAiContentPart.Image("image/png", byteArrayOf()) }

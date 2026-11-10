@@ -149,6 +149,22 @@ final class UniversalAiContentTests: XCTestCase {
     func testTextRoleCountAndAggregateBounds() throws {
         XCTAssertThrowsError(try UniversalAiContentInput(role: .user, content: []))
         XCTAssertThrowsError(try UniversalAiContentInput(role: .user, content: [.text(" \n\t")]))
+        XCTAssertThrowsError(try UniversalAiContentInput(role: .user, content: [.text("\u{0085}")])) { error in
+            guard let failure = error as? UniversalAiContractValidationError else {
+                return XCTFail("Expected native contract validation error")
+            }
+            XCTAssertEqual(failure.code, "blank_input_content")
+            XCTAssertEqual(failure.path, "/content")
+        }
+        let unicodeBlankWire = try contentRequest([.text("a")]).toJson()
+            .replacingOccurrences(of: "\"text\":\"a\"", with: "\"text\":\"\\u0085\"")
+        XCTAssertThrowsError(try UniversalAiContentRequest.fromJson(unicodeBlankWire)) { error in
+            guard let failure = error as? UniversalAiContractValidationError else {
+                return XCTFail("Expected native contract validation error")
+            }
+            XCTAssertEqual(failure.code, "blank_input_content")
+            XCTAssertEqual(failure.path, "/input/0/content/0/text")
+        }
         XCTAssertThrowsError(try UniversalAiContentInput(role: .user, content: [.text(String(repeating: "é", count: 131_073))]))
         let maxText = String(repeating: "a", count: 262_144)
         let maxItem = try UniversalAiContentInput(role: .user, content: [.text(maxText)])

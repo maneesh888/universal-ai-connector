@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:universal-ai-connector:contract:v2:content-request",
   "title": "Universal AI Connector typed-content request family 2",
-  "description": "Request-only major. V1 outputs and components remain unchanged. Byte/base64 canonicality, Unicode, blank text, role/media admission, combined per-item text bytes, aggregate part/raw-byte and complete document budgets require semantic validation. MIME and dimensions/duration are unverified host declarations.",
+  "description": "Request-only major. V1 outputs and components remain unchanged. Byte/base64 canonicality, Unicode, fixed Unicode White_Space blank text, role/media admission, combined per-item text bytes, aggregate part/raw-byte and complete document budgets require semantic validation. MIME and dimensions/duration are unverified host declarations.",
   "type": "object",
   "properties": {
     "contractVersion": {

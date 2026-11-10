@@ -352,7 +352,7 @@ provider-media or new release/distribution proof is claimed by P10-A.
 
 P10-A advances P10 through MEDIA-01/02 only: additive typed models and same-client overloads,
 immutable prepared bytes, governed request-family 2 with retained V1 conformance, layered selected-
-model snapshots, stable fail-closed errors and zero-dispatch proof. The 19-fixture V2 source bundle
+model snapshots, stable fail-closed errors and zero-dispatch proof. The 20-fixture V2 source bundle
 and exact multiplatform mirror are checked for schema/semantic agreement and documented rejection
 codes/paths. Kotlin, Swift, Android-host and iOS Simulator proof must pass along with the unchanged
 external host consumers and deliberately reviewed additive API baselines before this closeout is
