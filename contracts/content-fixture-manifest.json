@@ -248,6 +248,13 @@
       "expectedLayer": "semantic",
       "expectedCode": "blank_input_content",
       "expectedPath": "/input/0/content/0/text"
+    },
+    {
+      "id": "control-separator-blank-text",
+      "path": "contracts/fixtures/v2/invalid/control-separator-blank-text.json",
+      "expectedLayer": "semantic",
+      "expectedCode": "blank_input_content",
+      "expectedPath": "/input/0/content/0/text"
     }
   ]
 }

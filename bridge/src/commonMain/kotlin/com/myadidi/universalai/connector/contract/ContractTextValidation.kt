@@ -2,12 +2,13 @@ package com.myadidi.universalai.connector.contract
 
 internal fun String.contractUtf8Size(): Int = encodeToByteArray().size
 
-/** Fixed Unicode White_Space semantics for versioned content admission on every target. */
+/** Fixed blank-text semantics for safe V1 lowering on every target. */
 internal fun String.containsContractNonWhitespace(): Boolean = any { !it.isContractWhitespace() }
 
 private fun Char.isContractWhitespace(): Boolean =
     when (code) {
         in 0x0009..0x000D,
+        in 0x001C..0x001F,
         0x0020,
         0x0085,
         0x00A0,

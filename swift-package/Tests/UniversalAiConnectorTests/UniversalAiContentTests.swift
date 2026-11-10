@@ -156,6 +156,16 @@ final class UniversalAiContentTests: XCTestCase {
             XCTAssertEqual(failure.code, "blank_input_content")
             XCTAssertEqual(failure.path, "/content")
         }
+        for codePoint in 0x001C...0x001F {
+            let control = String(UnicodeScalar(codePoint)!)
+            XCTAssertThrowsError(try UniversalAiContentInput(role: .user, content: [.text(control)])) { error in
+                guard let failure = error as? UniversalAiContractValidationError else {
+                    return XCTFail("Expected native contract validation error")
+                }
+                XCTAssertEqual(failure.code, "blank_input_content")
+                XCTAssertEqual(failure.path, "/content")
+            }
+        }
         let unicodeBlankWire = try contentRequest([.text("a")]).toJson()
             .replacingOccurrences(of: "\"text\":\"a\"", with: "\"text\":\"\\u0085\"")
         XCTAssertThrowsError(try UniversalAiContentRequest.fromJson(unicodeBlankWire)) { error in

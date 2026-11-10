@@ -103,6 +103,12 @@ class UniversalAiContentRequestTests {
             UniversalAiContentPart.Text("\u0085")
         }
         assertEquals("blank_input_content", unicodeBlank.contractSemanticExceptionOrNull()?.code)
+        (0x001C..0x001F).forEach { codePoint ->
+            val controlBlank = assertFailsWith<IllegalArgumentException> {
+                UniversalAiContentPart.Text(codePoint.toChar().toString())
+            }
+            assertEquals("blank_input_content", controlBlank.contractSemanticExceptionOrNull()?.code)
+        }
         assertFailsWith<IllegalArgumentException> { UniversalAiContentPart.Image("image/unknown", byteArrayOf(1)) }
         assertFailsWith<IllegalArgumentException> { UniversalAiContentPart.Audio("audio/unknown", byteArrayOf(1)) }
         assertFailsWith<IllegalArgumentException> { UniversalAiContentPart.Image("image/png", byteArrayOf()) }
