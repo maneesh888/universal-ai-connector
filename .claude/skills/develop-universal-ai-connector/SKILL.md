@@ -1,0 +1,1 @@
+../../../.agents/skills/develop-universal-ai-connector/SKILL.md
