@@ -6,6 +6,7 @@ command allowlist, not an operating-system sandbox.
 """
 
 import json
+import re
 import sys
 
 # Programs each read-only agent may run.
@@ -15,13 +16,15 @@ AGENT_PROGRAMS = {
 }
 
 GIT_SUBCOMMANDS = {
-    "blame", "cat-file", "diff", "hash-object", "log", "ls-files", "ls-tree", "merge-base",
+    "blame", "cat-file", "diff", "grep", "hash-object", "log", "ls-files", "ls-tree", "merge-base",
     "rev-list", "rev-parse", "show", "status",
 }
 GH_SUBCOMMANDS = {
     ("pr", "checks"), ("pr", "diff"), ("pr", "list"), ("pr", "view"), ("run", "list"),
     ("run", "view"),
 }
+# gh options that start a browser or never return.
+WAITING_GH_OPTION = re.compile(r"--(?:web|watch)(?:=|$)|-[^-]*w")
 # Git options that write a file or start another program. Git accepts abbreviated long options.
 UNSAFE_GIT_OPTIONS = (
     "--exec", "--ext-diff", "--filters", "--open-files-in-pager", "--output", "--textconv",
@@ -66,13 +69,19 @@ def allowed(agent, command):
     if not argv or argv[0] not in AGENT_PROGRAMS.get(agent, ()):
         return False
     if argv[0] == "gh":
-        return tuple(argv[1:3]) in GH_SUBCOMMANDS
+        return tuple(argv[1:3]) in GH_SUBCOMMANDS and not any(
+            WAITING_GH_OPTION.match(arg) for arg in argv[3:]
+        )
     rest = argv[2:] if argv[1:2] == ["--no-pager"] else argv[1:]
     if not rest or rest[0] not in GIT_SUBCOMMANDS:
         return False
     subcommand, args = rest[0], rest[1:]
     if subcommand == "hash-object" and any(
         arg.startswith("-") and not arg.startswith("--") and "w" in arg for arg in args
+    ):
+        return False
+    if subcommand == "grep" and any(
+        arg.startswith("-") and not arg.startswith("--") and "O" in arg for arg in args
     ):
         return False
     for arg in args:

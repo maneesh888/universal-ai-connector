@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/scripts/agent-read-only-guard.py\" || exit 2"
+            "command": "input=$(cat); printf %s \"$input\" | python3 -I \"$CLAUDE_PROJECT_DIR/scripts/agent-read-only-guard.py\" && exit 0; printf %s \"$input\" | grep -qE '\"agent_type\"[[:space:]]*:[[:space:]]*\"(pr-reviewer|work-package-planner)\"' && exit 2; exit 0"
           }
         ]
       }
