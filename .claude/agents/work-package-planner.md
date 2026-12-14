@@ -9,4 +9,5 @@ Read `.codex/agents/work-package-planner.toml` and follow its `developer_instruc
 file is the canonical planner definition. Where it says `$plan-universal-ai-work-package`, read
 `.claude/skills/plan-universal-ai-work-package/SKILL.md` and follow it.
 
-Use Bash only for `git rev-parse`, `git status`, `git log`, and `git hash-object`.
+Use Bash only for one plain `git rev-parse`, `git status`, `git log`, or `git hash-object` command
+per call. A project hook blocks everything else, including pipes and redirects.
