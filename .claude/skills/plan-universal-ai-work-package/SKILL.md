@@ -1,0 +1,1 @@
+../../../.agents/skills/plan-universal-ai-work-package/SKILL.md

@@ -19,3 +19,6 @@ swift-package/Artifacts/
 # Local Xcode state.
 **/xcuserdata/
 **/*.xcuserstate
+
+# Claude Code session worktrees.
+.claude/worktrees/
