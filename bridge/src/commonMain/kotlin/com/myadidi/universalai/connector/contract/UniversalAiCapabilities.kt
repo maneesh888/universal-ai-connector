@@ -32,11 +32,17 @@ value class UniversalAiCapabilityName private constructor(
     val rawValue: String,
 ) {
     val isKnown: Boolean
-        get() = this == Streaming || this == StructuredOutput
+        get() = this == Streaming || this == StructuredOutput ||
+                this == ImageInput || this == AudioInput || this == AudioTranscription || this == AudioUnderstanding
 
     companion object {
         /** Support for the canonical stream-event operation, independent of P3 transport. */
         val Streaming: UniversalAiCapabilityName = UniversalAiCapabilityName("streaming")
+
+        val ImageInput: UniversalAiCapabilityName = UniversalAiCapabilityName("image_input")
+        val AudioInput: UniversalAiCapabilityName = UniversalAiCapabilityName("audio_input")
+        val AudioTranscription: UniversalAiCapabilityName = UniversalAiCapabilityName("audio_transcription")
+        val AudioUnderstanding: UniversalAiCapabilityName = UniversalAiCapabilityName("audio_understanding")
 
         /** Support for governed JSON-schema intent and canonical structured JSON output. */
         val StructuredOutput: UniversalAiCapabilityName =

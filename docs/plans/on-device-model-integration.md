@@ -6,8 +6,9 @@ Milestone effect: **none**.
 This track covers the native OS-model work reserved by P11 and the downloaded-model work
 reserved by P12 in the [roadmap](universal-ai-connector-v2.md#p11-native-on-device-ai).
 The [image/audio track](multimodal-inputs.md) owns media contracts and provider input support.
-Separate tracking leaves the roadmap order and one-active-milestone rule intact. P8 remains
-in progress; neither this document nor upstream SDK availability closes P8/P9 or activates P11/P12.
+Separate tracking preserves the one-active-milestone rule. Under the November 5 sequential
+reprioritization, P10-A is active and unfinished P8 is paused. Neither this document nor upstream
+SDK availability closes P8/P9 or activates P11/P12.
 
 ## Repository baseline
 

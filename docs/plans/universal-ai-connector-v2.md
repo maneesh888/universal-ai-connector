@@ -2,9 +2,9 @@
 
 ## Status
 
-- Repository stage: P0-P7 are completed; P8 is in progress with P8-A through P8-D authoritative, the unsigned `0.1.0-alpha.0.p8.1` SwiftPM prerelease publicly available with hosted-consumer proof, and Maven credentialed acceptance pending; P9 remains not started
+- Repository stage: P0-P7 are completed; P8 is paused with P8-A through P8-D authoritative, the unsigned `0.1.0-alpha.0.p8.1` SwiftPM prerelease publicly available with hosted-consumer proof, and Maven credentialed acceptance pending; P9 remains not started
 - Current implementation: the accepted P1 host baseline, P2 canonical-contract baseline, completed P3 provider-neutral transport foundation, completed P4 OpenAI Responses adapter, completed P5 Anthropic adapter, completed P6 direct OpenRouter and generic OpenAI-compatible adapters, completed P7 Gateway validation, and the accepted P8-A iOS, P8-B Android, and P8-C Kotlin/JVM console and Compose desktop implementations
-- Active requested work package: P8 distribution completion. The unsigned `0.1.0-alpha.0.p8.1` Apple prerelease is public with hosted simulator, generic-device link, and public-API consumer proof. Maven signing/publisher implementation is prepared, but P8-F credentialed acceptance still needs private owner input. This sequencing exception marks no E/F/G completion before required acceptance and waives no remaining publication gate. PR #62 merged unsigned preparation as `1732ee2d3b30ea153f075e27ae2c007d68175649`, with successful resulting-main [CI run 41447350341](https://github.com/maneesh888/universal-ai-connector/actions/runs/41447350341). P8-D is authoritative through PR #88 and successful main CI. P8-H/P8-I/P8-K/P8-L remain not started.
+- Active requested work package: **P10-A multimodal contract and safety closeout** under [multimodal inputs](multimodal-inputs.md). On November 5, 2026 the owner explicitly selected sequential image/audio delivery, including testing and guarded merge, before on-device integration. This reprioritizes P10 ahead of unfinished P8/P9; it does not complete them. P8 distribution remains paused pending private Maven owner input and its remaining acceptance. P11/P12 remain inactive; complete P10 before activating P11. Only P10 is `In progress`.
 - Approved release scope (November 2, 2026): `0.1.0-alpha.0.p8.1` for public Maven Central and GitHub-hosted SwiftPM, with unsigned iOS XCFrameworks; desktop publication is deferred from this libraries-first prerelease and remains required for P8 completion. The later release-completion instruction authorizes routine repository/release steps; private credential entry and sensitive transmissions retain their specific secure handoffs.
 - P8-C closeout authority: the API-only acceptance decision and revision-bound Windows/macOS/Ubuntu evidence are recorded in [the closeout record](../verification/p8c-api-acceptance.md); completion becomes authoritative after the documentation closing head passes full verification, independent review, required CI, guarded merge, and resulting-main verification, recorded in the closing PR brief
 - P8-B closeout authority: the Android completion proposed in PR #75 becomes authoritative only after exact-head full/live and emulator acceptance, independent review, required CI, guarded merge, and resulting-main verification; the PR brief owns the closing SHA and evidence
@@ -157,9 +157,9 @@ After the draft pull request is created, a separate secretless workflow must cla
 | P5 | Anthropic adapter | Completed | Internal Messages request, response, structured-output, error, capability, streaming, cancellation, lifecycle, secret-safety, live-evidence, and package-boundary behavior; exact-head closeout evidence belongs in the milestone-closing pull-request brief |
 | P6 | OpenRouter and OpenAI-compatible adapters | Completed | Internal direct and generic Chat Completions request, response, structured-output, error, capability, streaming, cancellation, lifecycle, secret-safety, live-evidence, and package-boundary behavior; exact-head closeout evidence belongs in the milestone-closing pull-request brief |
 | P7 | OpenAI-compatible Gateway validation | Completed | P7-A through P7-C are authoritative; PR #59 closed the lifecycle and acceptance milestone; see `openai-compatible-gateway-validation.md` |
-| P8 | Production distribution and host integration | In progress | P8-A iOS is accepted through PR #69; P8-B Android closeout is recorded in PR #75; P8-C is complete under the API-only acceptance decision, using revision-bound Windows PR #77 and macOS/Ubuntu evidence plus successful PR #77 resulting-main CI; see [P8-C acceptance](../verification/p8c-api-acceptance.md); P8-D parity is authoritative through PR #88 and successful resulting-main CI; the unsigned `0.1.0-alpha.0.p8.1` SwiftPM prerelease is public with hosted-consumer proof; Maven credentialed acceptance, desktop distribution, physical-device execution, and immutable `0.1.0-alpha.1` acceptance remain pending |
+| P8 | Production distribution and host integration | Paused | P8-A iOS is accepted through PR #69; P8-B Android closeout is recorded in PR #75; P8-C is complete under the API-only acceptance decision, using revision-bound Windows PR #77 and macOS/Ubuntu evidence plus successful PR #77 resulting-main CI; see [P8-C acceptance](../verification/p8c-api-acceptance.md); P8-D parity is authoritative through PR #88 and successful resulting-main CI; the unsigned `0.1.0-alpha.0.p8.1` SwiftPM prerelease is public with hosted-consumer proof; Maven credentialed acceptance, desktop distribution, physical-device execution, and immutable `0.1.0-alpha.1` acceptance remain pending |
 | P9 | Release hardening and internal alpha | Not started | |
-| P10 | Multimodal inputs | Not started | Image and audio are the initial priority; document and video extensions remain deferred |
+| P10 | Multimodal inputs | In progress | P10-A contract/safety foundation is proposed complete subject to its exact-head acceptance gates under the November 5 sequential reprioritization. P10-B image, P10-C audio and P10-D acceptance remain not started; no provider media support is claimed |
 | P11 | Native on-device AI | Not started | Direct Apple Foundation Models and Android ML Kit integration; lightweight adapters and explicit output-format semantics |
 | P12 | Downloaded local models | Not started | Evaluate llama.cpp and LiteRT-LM first; optional runtime dependencies, plain-text defaults, and local-only inference |
 
@@ -276,7 +276,7 @@ package boundaries without activating P8.
 ## P8: Production distribution and host integration
 
 Use the bounded work packages in `production-distribution-host-integration.md`. P8-A activated P8
-as the sole milestone marked `In progress`. P8-A through P8-D are authoritative. The unsigned `0.1.0-alpha.0.p8.1` SwiftPM prerelease is public with hosted-consumer proof while P8-F credentialed acceptance remains pending; P8-H/P8-I/P8-K/P8-L
+as the sole milestone marked `In progress`. P8 is now paused under the November 5 P10 sequencing decision; its remaining acceptance is unchanged. P8-A through P8-D are authoritative. Unsigned preparation PR #62 merged as `1732ee2d3b30ea153f075e27ae2c007d68175649` with successful resulting-main [CI 41447350341](https://github.com/maneesh888/universal-ai-connector/actions/runs/41447350341). The unsigned `0.1.0-alpha.0.p8.1` SwiftPM prerelease is public with hosted-consumer proof while P8-F credentialed acceptance remains pending; P8-H/P8-I/P8-K/P8-L
 remain `Not started`.
 
 Harden and distribute the product-facing Swift façade and combined device-and-simulator XCFramework established in P1. Publish Android/JVM artifacts through documented Maven coordinates and Apple artifacts through a remote Swift Package. Add an installable Compose Multiplatform desktop demonstration application for macOS, Windows, and Linux. Define signing and checksums where required, synchronized versioning, API compatibility policy, and clean-consumer compatibility tests.
@@ -343,10 +343,10 @@ Release `0.1.0-alpha.1` only after:
 
 ## P10: Multimodal inputs
 
-Use the bounded work packages in `multimodal-inputs.md`. P10 remains `Not started` until a
-separate P10-A change activates it as the sole milestone marked `In progress`. P10 is deliberately
-post-alpha work: it changes the text-only canonical request contract and is not part of P8
-distribution or P9 alpha-release acceptance.
+Use the bounded work packages in `multimodal-inputs.md`. P10-A activates P10 as the sole milestone
+marked `In progress` under the explicit November 5 sequential reprioritization. The original
+post-alpha order is deferred for this work; P8/P9 retain their unfinished acceptance. P10 changes
+the request contract and is not evidence of P8 distribution or P9 alpha-release completion.
 
 The initial P10 acceptance scope is provider-neutral image and audio input. Images and audio must
 be represented as typed, bounded media parts alongside ordered text, with stable MIME-type,

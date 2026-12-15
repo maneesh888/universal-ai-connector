@@ -1,0 +1,18 @@
+{
+  "contractVersion": "2",
+  "target": {
+    "providerId": "fixture",
+    "modelId": "selected"
+  },
+  "input": [
+    {
+      "role": "critic_v2",
+      "content": [
+        {
+          "type": "text",
+          "text": "Synthetic fixture"
+        }
+      ]
+    }
+  ]
+}

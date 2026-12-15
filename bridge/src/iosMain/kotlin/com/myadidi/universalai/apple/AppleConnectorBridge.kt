@@ -544,7 +544,7 @@ private fun AppleBridgeExtensions.toCanonicalExtensions(): Extensions {
     )
 }
 
-private fun Extensions.toAppleBridgeExtensions(): AppleBridgeExtensions =
+internal fun Extensions.toAppleBridgeExtensions(): AppleBridgeExtensions =
     AppleBridgeExtensions(
         entries.entries
             .sortedBy { entry -> entry.key.rawValue }
@@ -600,7 +600,7 @@ private fun ExtensionValue.toAppleBridgeJsonValue(): AppleBridgeJsonValue =
         is ExtensionValue.ObjectValue -> toAppleBridgeJsonObject()
     }
 
-private fun AppleBridgeJsonValue.toJsonElement(): JsonElement =
+internal fun AppleBridgeJsonValue.toJsonElement(): JsonElement =
     when (this) {
         is AppleBridgeJsonNull -> JsonNull
         is AppleBridgeJsonBoolean -> JsonPrimitive(value)
@@ -631,7 +631,7 @@ private fun AppleBridgeJsonValue.toJsonElement(): JsonElement =
         }
     }
 
-private fun JsonElement.toAppleBridgeJsonValue(): AppleBridgeJsonValue =
+internal fun JsonElement.toAppleBridgeJsonValue(): AppleBridgeJsonValue =
     when (this) {
         JsonNull -> AppleBridgeJsonNull()
         is JsonArray -> AppleBridgeJsonArray(map { value -> value.toAppleBridgeJsonValue() })
@@ -653,7 +653,7 @@ private fun JsonElement.toAppleBridgeJsonValue(): AppleBridgeJsonValue =
             }
     }
 
-private fun Throwable.toAppleBridgeError(): AppleBridgeError {
+internal fun Throwable.toAppleBridgeError(): AppleBridgeError {
     val canonicalError =
         when (this) {
             is UniversalAiException -> error

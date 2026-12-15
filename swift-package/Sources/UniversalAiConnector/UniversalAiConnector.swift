@@ -11,6 +11,8 @@ public final class UniversalAiConnector: @unchecked Sendable {
     private let bridge: AppleConnectorBridge
     private let modelListOperation: any UniversalAiModelListOperation
     private let lifecycle = LockedConnectorLifecycle()
+    private let mediaCapabilityScope = UniversalAiMediaCapabilityScope()
+    private let mediaEvidence: @Sendable (UniversalAiTarget, UniversalAiMediaOperation, UniversalAiMediaHostReadiness) throws -> UniversalAiMediaCapabilityEvidence
     private let testingHooks: UniversalAiConnectorTestingHooks
 
     /// Creates a deterministic, secretless connector.
@@ -69,12 +71,16 @@ public final class UniversalAiConnector: @unchecked Sendable {
     init(
         bridge: AppleConnectorBridge = AppleConnectorBridge(),
         testingHooks: UniversalAiConnectorTestingHooks,
-        modelListOperation: (any UniversalAiModelListOperation)? = nil
+        modelListOperation: (any UniversalAiModelListOperation)? = nil,
+        mediaEvidence: @escaping @Sendable (UniversalAiTarget, UniversalAiMediaOperation, UniversalAiMediaHostReadiness) throws -> UniversalAiMediaCapabilityEvidence = {
+            try UniversalAiMediaCapabilityEvidence(target: $0, operation: $1, readiness: $2)
+        }
     ) {
         self.bridge = bridge
         self.modelListOperation =
             modelListOperation ?? AppleBridgeModelListOperation(bridge: bridge)
         self.testingHooks = testingHooks
+        self.mediaEvidence = mediaEvidence
     }
 
     deinit {
@@ -160,6 +166,90 @@ public final class UniversalAiConnector: @unchecked Sendable {
             }
         } onCancel: {
             state.cancel()
+        }
+    }
+
+    /// Executes a typed request, lowering only pure text to the existing V1 pipeline.
+    public func respond(
+        to request: UniversalAiContentRequest
+    ) async throws -> UniversalAiResponse {
+        guard lifecycle.isOpen else { throw Self.closedError }
+        try Task.checkCancellation()
+        try preflightMedia(request)
+        let text = try request.textRequest()
+        try Task.checkCancellation()
+        return try await respond(to: text)
+    }
+
+    /// Preflights eagerly. A rejected stream retains only its sanitized failure.
+    public func stream(
+        request: UniversalAiContentRequest
+    ) -> AsyncThrowingStream<UniversalAiStreamEvent, Error> {
+        let failure: Error
+        do {
+            guard lifecycle.isOpen else { throw Self.closedError }
+            try Task.checkCancellation()
+            try preflightMedia(request)
+            let text = try request.textRequest()
+            try Task.checkCancellation()
+            return stream(request: text)
+        } catch {
+            failure = error
+        }
+        return AsyncThrowingStream { continuation in
+            continuation.finish(throwing: failure)
+        }
+    }
+
+    /// Data-only selected-model capabilities. No request, credential lookup or model self-probe.
+    public func mediaCapabilities(
+        for target: UniversalAiTarget,
+        hostReadiness: UniversalAiMediaHostReadiness = .unknown
+    ) async throws -> UniversalAiMediaCapabilitySnapshot {
+        guard lifecycle.isOpen else { throw Self.closedError }
+        try Task.checkCancellation()
+        do {
+            try UniversalAiContractValidation.validateProviderId(target.providerId.rawValue, path: "/target/providerId")
+            try UniversalAiContractValidation.validateModelId(target.modelId.rawValue, path: "/target/modelId")
+            let snapshot = try UniversalAiMediaCapabilitySnapshot(target: target, readiness: hostReadiness,
+                owner: mediaCapabilityScope, evidence: mediaEvidence)
+            try Task.checkCancellation()
+            return snapshot
+        } catch let failure as UniversalAiContractValidationError {
+            throw failure.requestConnectorError
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch let failure as UniversalAiConnectorError {
+            throw failure
+        } catch {
+            throw UniversalAiConnectorError(trustedCategory: .internal, code: .connectorFailure,
+                message: "Media capability lookup failed.")
+        }
+    }
+
+    /// Supply the latest host readiness and selection; snapshots from another client are invalid.
+    public func isCurrent(_ snapshot: UniversalAiMediaCapabilitySnapshot,
+                          for target: UniversalAiTarget,
+                          hostReadiness: UniversalAiMediaHostReadiness) -> Bool {
+        guard lifecycle.isOpen, snapshot.owner === mediaCapabilityScope,
+              snapshot.target == target, snapshot.hostReadiness == hostReadiness,
+              let current = try? UniversalAiMediaCapabilitySnapshot(target: target, readiness: hostReadiness,
+                  owner: mediaCapabilityScope, evidence: mediaEvidence) else { return false }
+        return current.imageInput == snapshot.imageInput && current.audioInput == snapshot.audioInput &&
+            current.audioTranscription == snapshot.audioTranscription && current.audioUnderstanding == snapshot.audioUnderstanding
+    }
+
+    private func preflightMedia(_ request: UniversalAiContentRequest) throws {
+        for item in request.input {
+            for part in item.content {
+                let operation: UniversalAiMediaOperation
+                switch part {
+                case .text: continue
+                case .image: operation = .imageInput
+                case .audio: operation = .audioInput
+                }
+                try mediaEvidence(request.target, operation, .ready).requireDispatchable()
+            }
         }
     }
 
@@ -453,7 +543,7 @@ public final class UniversalAiConnector: @unchecked Sendable {
         )
     }
 
-    private static func map(_ target: AppleBridgeTarget) -> UniversalAiTarget {
+    internal static func map(_ target: AppleBridgeTarget) -> UniversalAiTarget {
         UniversalAiTarget(
             providerId: UniversalAiProviderId(
                 rawValue: target.providerRawValue
@@ -494,7 +584,7 @@ public final class UniversalAiConnector: @unchecked Sendable {
         )
     }
 
-    private static func map(
+    internal static func map(
         _ extensions: AppleBridgeExtensions
     ) -> UniversalAiExtensions {
         UniversalAiExtensions(
@@ -523,7 +613,7 @@ public final class UniversalAiConnector: @unchecked Sendable {
         )
     }
 
-    private static func map(
+    internal static func map(
         _ value: AppleBridgeJsonValue
     ) -> UniversalAiJsonValue {
         switch value {
@@ -547,7 +637,7 @@ public final class UniversalAiConnector: @unchecked Sendable {
     }
 }
 
-private extension UniversalAiRequest {
+internal extension UniversalAiRequest {
     func toBridge() -> AppleBridgeRequest {
         AppleBridgeRequest(
             contractVersion: contractVersion,
@@ -560,7 +650,7 @@ private extension UniversalAiRequest {
     }
 }
 
-private extension UniversalAiTarget {
+internal extension UniversalAiTarget {
     func toBridge() -> AppleBridgeTarget {
         AppleBridgeTarget(
             providerRawValue: providerId.rawValue,
@@ -624,7 +714,7 @@ private extension UniversalAiJsonObject {
     }
 }
 
-private extension UniversalAiJsonValue {
+internal extension UniversalAiJsonValue {
     func toBridge() -> AppleBridgeJsonValue {
         switch self {
         case .null:

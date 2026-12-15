@@ -18,6 +18,44 @@ final enum class com.myadidi.universalai.connector.contract/UniversalAiCapabilit
     final fun values(): kotlin/Array<com.myadidi.universalai.connector.contract/UniversalAiCapabilitySupportState> // com.myadidi.universalai.connector.contract/UniversalAiCapabilitySupportState.values|values#static(){}[0]
 }
 
+final enum class com.myadidi.universalai.connector/UniversalAiMediaCapabilityState : kotlin/Enum<com.myadidi.universalai.connector/UniversalAiMediaCapabilityState> { // com.myadidi.universalai.connector/UniversalAiMediaCapabilityState|null[0]
+    enum entry NOT_READY // com.myadidi.universalai.connector/UniversalAiMediaCapabilityState.NOT_READY|null[0]
+    enum entry SUPPORTED // com.myadidi.universalai.connector/UniversalAiMediaCapabilityState.SUPPORTED|null[0]
+    enum entry UNKNOWN // com.myadidi.universalai.connector/UniversalAiMediaCapabilityState.UNKNOWN|null[0]
+    enum entry UNSUPPORTED // com.myadidi.universalai.connector/UniversalAiMediaCapabilityState.UNSUPPORTED|null[0]
+
+    final val entries // com.myadidi.universalai.connector/UniversalAiMediaCapabilityState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.myadidi.universalai.connector/UniversalAiMediaCapabilityState> // com.myadidi.universalai.connector/UniversalAiMediaCapabilityState.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.myadidi.universalai.connector/UniversalAiMediaCapabilityState // com.myadidi.universalai.connector/UniversalAiMediaCapabilityState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.myadidi.universalai.connector/UniversalAiMediaCapabilityState> // com.myadidi.universalai.connector/UniversalAiMediaCapabilityState.values|values#static(){}[0]
+}
+
+final enum class com.myadidi.universalai.connector/UniversalAiMediaHostReadiness : kotlin/Enum<com.myadidi.universalai.connector/UniversalAiMediaHostReadiness> { // com.myadidi.universalai.connector/UniversalAiMediaHostReadiness|null[0]
+    enum entry NOT_READY // com.myadidi.universalai.connector/UniversalAiMediaHostReadiness.NOT_READY|null[0]
+    enum entry READY // com.myadidi.universalai.connector/UniversalAiMediaHostReadiness.READY|null[0]
+    enum entry UNKNOWN // com.myadidi.universalai.connector/UniversalAiMediaHostReadiness.UNKNOWN|null[0]
+
+    final val entries // com.myadidi.universalai.connector/UniversalAiMediaHostReadiness.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.myadidi.universalai.connector/UniversalAiMediaHostReadiness> // com.myadidi.universalai.connector/UniversalAiMediaHostReadiness.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.myadidi.universalai.connector/UniversalAiMediaHostReadiness // com.myadidi.universalai.connector/UniversalAiMediaHostReadiness.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.myadidi.universalai.connector/UniversalAiMediaHostReadiness> // com.myadidi.universalai.connector/UniversalAiMediaHostReadiness.values|values#static(){}[0]
+}
+
+final enum class com.myadidi.universalai.connector/UniversalAiMediaOperation : kotlin/Enum<com.myadidi.universalai.connector/UniversalAiMediaOperation> { // com.myadidi.universalai.connector/UniversalAiMediaOperation|null[0]
+    enum entry AUDIO_INPUT // com.myadidi.universalai.connector/UniversalAiMediaOperation.AUDIO_INPUT|null[0]
+    enum entry AUDIO_TRANSCRIPTION // com.myadidi.universalai.connector/UniversalAiMediaOperation.AUDIO_TRANSCRIPTION|null[0]
+    enum entry AUDIO_UNDERSTANDING // com.myadidi.universalai.connector/UniversalAiMediaOperation.AUDIO_UNDERSTANDING|null[0]
+    enum entry IMAGE_INPUT // com.myadidi.universalai.connector/UniversalAiMediaOperation.IMAGE_INPUT|null[0]
+
+    final val entries // com.myadidi.universalai.connector/UniversalAiMediaOperation.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.myadidi.universalai.connector/UniversalAiMediaOperation> // com.myadidi.universalai.connector/UniversalAiMediaOperation.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.myadidi.universalai.connector/UniversalAiMediaOperation // com.myadidi.universalai.connector/UniversalAiMediaOperation.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.myadidi.universalai.connector/UniversalAiMediaOperation> // com.myadidi.universalai.connector/UniversalAiMediaOperation.values|values#static(){}[0]
+}
+
 final class com.myadidi.universalai.connector.contract.extension/Extensions { // com.myadidi.universalai.connector.contract.extension/Extensions|null[0]
     final val entries // com.myadidi.universalai.connector.contract.extension/Extensions.entries|{}entries[0]
         final fun <get-entries>(): kotlin.collections/Map<com.myadidi.universalai.connector.contract.extension/ExtensionNamespace, com.myadidi.universalai.connector.contract.extension/ExtensionValue.ObjectValue> // com.myadidi.universalai.connector.contract.extension/Extensions.entries.<get-entries>|<get-entries>(){}[0]
@@ -103,6 +141,46 @@ final class com.myadidi.universalai.connector.contract/UniversalAiCapabilitySet 
         final fun of(kotlin/Array<out kotlin/Pair<com.myadidi.universalai.connector.contract/UniversalAiCapabilityName, com.myadidi.universalai.connector.contract/UniversalAiCapabilityDeclaration>>...): com.myadidi.universalai.connector.contract/UniversalAiCapabilitySet // com.myadidi.universalai.connector.contract/UniversalAiCapabilitySet.Companion.of|of(kotlin.Array<out|kotlin.Pair<com.myadidi.universalai.connector.contract.UniversalAiCapabilityName,com.myadidi.universalai.connector.contract.UniversalAiCapabilityDeclaration>>...){}[0]
         final fun resolve(com.myadidi.universalai.connector.contract/UniversalAiProviderCapabilityProfile, com.myadidi.universalai.connector.contract/UniversalAiTarget, com.myadidi.universalai.connector.contract/UniversalAiCapabilitySet = ...): com.myadidi.universalai.connector.contract/UniversalAiCapabilitySet // com.myadidi.universalai.connector.contract/UniversalAiCapabilitySet.Companion.resolve|resolve(com.myadidi.universalai.connector.contract.UniversalAiProviderCapabilityProfile;com.myadidi.universalai.connector.contract.UniversalAiTarget;com.myadidi.universalai.connector.contract.UniversalAiCapabilitySet){}[0]
         final fun serializer(): kotlinx.serialization/KSerializer<com.myadidi.universalai.connector.contract/UniversalAiCapabilitySet> // com.myadidi.universalai.connector.contract/UniversalAiCapabilitySet.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class com.myadidi.universalai.connector.contract/UniversalAiContentInput { // com.myadidi.universalai.connector.contract/UniversalAiContentInput|null[0]
+    constructor <init>(com.myadidi.universalai.connector.contract/UniversalAiInputRole, kotlin.collections/List<com.myadidi.universalai.connector.contract/UniversalAiContentPart>) // com.myadidi.universalai.connector.contract/UniversalAiContentInput.<init>|<init>(com.myadidi.universalai.connector.contract.UniversalAiInputRole;kotlin.collections.List<com.myadidi.universalai.connector.contract.UniversalAiContentPart>){}[0]
+
+    final val content // com.myadidi.universalai.connector.contract/UniversalAiContentInput.content|{}content[0]
+        final fun <get-content>(): kotlin.collections/List<com.myadidi.universalai.connector.contract/UniversalAiContentPart> // com.myadidi.universalai.connector.contract/UniversalAiContentInput.content.<get-content>|<get-content>(){}[0]
+    final val role // com.myadidi.universalai.connector.contract/UniversalAiContentInput.role|{}role[0]
+        final fun <get-role>(): com.myadidi.universalai.connector.contract/UniversalAiInputRole // com.myadidi.universalai.connector.contract/UniversalAiContentInput.role.<get-role>|<get-role>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.myadidi.universalai.connector.contract/UniversalAiContentInput.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.myadidi.universalai.connector.contract/UniversalAiContentInput.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.myadidi.universalai.connector.contract/UniversalAiContentInput.toString|toString(){}[0]
+}
+
+final class com.myadidi.universalai.connector.contract/UniversalAiContentRequest { // com.myadidi.universalai.connector.contract/UniversalAiContentRequest|null[0]
+    constructor <init>(com.myadidi.universalai.connector.contract/UniversalAiTarget, kotlin.collections/List<com.myadidi.universalai.connector.contract/UniversalAiContentInput>, com.myadidi.universalai.connector.contract/UniversalAiResponseFormat = ..., com.myadidi.universalai.connector.contract/UniversalAiGenerationParameters = ..., com.myadidi.universalai.connector.contract.extension/Extensions = ...) // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.<init>|<init>(com.myadidi.universalai.connector.contract.UniversalAiTarget;kotlin.collections.List<com.myadidi.universalai.connector.contract.UniversalAiContentInput>;com.myadidi.universalai.connector.contract.UniversalAiResponseFormat;com.myadidi.universalai.connector.contract.UniversalAiGenerationParameters;com.myadidi.universalai.connector.contract.extension.Extensions){}[0]
+
+    final val contractVersion // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.contractVersion|{}contractVersion[0]
+        final fun <get-contractVersion>(): kotlin/String // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.contractVersion.<get-contractVersion>|<get-contractVersion>(){}[0]
+    final val extensions // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.extensions|{}extensions[0]
+        final fun <get-extensions>(): com.myadidi.universalai.connector.contract.extension/Extensions // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.extensions.<get-extensions>|<get-extensions>(){}[0]
+    final val generation // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.generation|{}generation[0]
+        final fun <get-generation>(): com.myadidi.universalai.connector.contract/UniversalAiGenerationParameters // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.generation.<get-generation>|<get-generation>(){}[0]
+    final val input // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.input|{}input[0]
+        final fun <get-input>(): kotlin.collections/List<com.myadidi.universalai.connector.contract/UniversalAiContentInput> // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.input.<get-input>|<get-input>(){}[0]
+    final val responseFormat // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.responseFormat|{}responseFormat[0]
+        final fun <get-responseFormat>(): com.myadidi.universalai.connector.contract/UniversalAiResponseFormat // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.responseFormat.<get-responseFormat>|<get-responseFormat>(){}[0]
+    final val target // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.target|{}target[0]
+        final fun <get-target>(): com.myadidi.universalai.connector.contract/UniversalAiTarget // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.target.<get-target>|<get-target>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.hashCode|hashCode(){}[0]
+    final fun toJson(): kotlin/String // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.toJson|toJson(){}[0]
+    final fun toString(): kotlin/String // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.toString|toString(){}[0]
+
+    final object Companion { // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.Companion|null[0]
+        final fun fromJson(kotlin/String): com.myadidi.universalai.connector.contract/UniversalAiContentRequest // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.Companion.fromJson|fromJson(kotlin.String){}[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.myadidi.universalai.connector.contract/UniversalAiContentRequest> // com.myadidi.universalai.connector.contract/UniversalAiContentRequest.Companion.serializer|serializer(){}[0]
     }
 }
 
@@ -469,8 +547,12 @@ final class com.myadidi.universalai.connector/UniversalAiConnector : kotlin/Auto
         final fun <get-version>(): kotlin/String // com.myadidi.universalai.connector/UniversalAiConnector.version.<get-version>|<get-version>(){}[0]
 
     final fun close() // com.myadidi.universalai.connector/UniversalAiConnector.close|close(){}[0]
+    final fun isCurrent(com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot, com.myadidi.universalai.connector.contract/UniversalAiTarget, com.myadidi.universalai.connector/UniversalAiMediaHostReadiness): kotlin/Boolean // com.myadidi.universalai.connector/UniversalAiConnector.isCurrent|isCurrent(com.myadidi.universalai.connector.UniversalAiMediaCapabilitySnapshot;com.myadidi.universalai.connector.contract.UniversalAiTarget;com.myadidi.universalai.connector.UniversalAiMediaHostReadiness){}[0]
+    final fun stream(com.myadidi.universalai.connector.contract/UniversalAiContentRequest): kotlinx.coroutines.flow/Flow<com.myadidi.universalai.connector.contract/UniversalAiStreamEvent> // com.myadidi.universalai.connector/UniversalAiConnector.stream|stream(com.myadidi.universalai.connector.contract.UniversalAiContentRequest){}[0]
     final fun stream(com.myadidi.universalai.connector.contract/UniversalAiRequest): kotlinx.coroutines.flow/Flow<com.myadidi.universalai.connector.contract/UniversalAiStreamEvent> // com.myadidi.universalai.connector/UniversalAiConnector.stream|stream(com.myadidi.universalai.connector.contract.UniversalAiRequest){}[0]
     final suspend fun listModels(com.myadidi.universalai.connector.contract/ProviderId): com.myadidi.universalai.connector/UniversalAiModelListResult // com.myadidi.universalai.connector/UniversalAiConnector.listModels|listModels(com.myadidi.universalai.connector.contract.ProviderId){}[0]
+    final suspend fun mediaCapabilities(com.myadidi.universalai.connector.contract/UniversalAiTarget, com.myadidi.universalai.connector/UniversalAiMediaHostReadiness = ...): com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot // com.myadidi.universalai.connector/UniversalAiConnector.mediaCapabilities|mediaCapabilities(com.myadidi.universalai.connector.contract.UniversalAiTarget;com.myadidi.universalai.connector.UniversalAiMediaHostReadiness){}[0]
+    final suspend fun respond(com.myadidi.universalai.connector.contract/UniversalAiContentRequest): com.myadidi.universalai.connector.contract/UniversalAiResponse // com.myadidi.universalai.connector/UniversalAiConnector.respond|respond(com.myadidi.universalai.connector.contract.UniversalAiContentRequest){}[0]
     final suspend fun respond(com.myadidi.universalai.connector.contract/UniversalAiRequest): com.myadidi.universalai.connector.contract/UniversalAiResponse // com.myadidi.universalai.connector/UniversalAiConnector.respond|respond(com.myadidi.universalai.connector.contract.UniversalAiRequest){}[0]
 
     final object Companion { // com.myadidi.universalai.connector/UniversalAiConnector.Companion|null[0]
@@ -502,6 +584,34 @@ final class com.myadidi.universalai.connector/UniversalAiConnectorConfiguration 
         final val Empty // com.myadidi.universalai.connector/UniversalAiConnectorConfiguration.Companion.Empty|{}Empty[0]
             final fun <get-Empty>(): com.myadidi.universalai.connector/UniversalAiConnectorConfiguration // com.myadidi.universalai.connector/UniversalAiConnectorConfiguration.Companion.Empty.<get-Empty>|<get-Empty>(){}[0]
     }
+}
+
+final class com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence { // com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence|null[0]
+    final val connector // com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence.connector|{}connector[0]
+        final fun <get-connector>(): com.myadidi.universalai.connector.contract/UniversalAiCapabilitySupportState // com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence.connector.<get-connector>|<get-connector>(){}[0]
+    final val hostReadiness // com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence.hostReadiness|{}hostReadiness[0]
+        final fun <get-hostReadiness>(): com.myadidi.universalai.connector/UniversalAiMediaHostReadiness // com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence.hostReadiness.<get-hostReadiness>|<get-hostReadiness>(){}[0]
+    final val modelEndpoint // com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence.modelEndpoint|{}modelEndpoint[0]
+        final fun <get-modelEndpoint>(): com.myadidi.universalai.connector.contract/UniversalAiCapabilitySupportState // com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence.modelEndpoint.<get-modelEndpoint>|<get-modelEndpoint>(){}[0]
+    final val state // com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence.state|{}state[0]
+        final fun <get-state>(): com.myadidi.universalai.connector/UniversalAiMediaCapabilityState // com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence.state.<get-state>|<get-state>(){}[0]
+}
+
+final class com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot { // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot|null[0]
+    final val audioInput // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.audioInput|{}audioInput[0]
+        final fun <get-audioInput>(): com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.audioInput.<get-audioInput>|<get-audioInput>(){}[0]
+    final val audioTranscription // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.audioTranscription|{}audioTranscription[0]
+        final fun <get-audioTranscription>(): com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.audioTranscription.<get-audioTranscription>|<get-audioTranscription>(){}[0]
+    final val audioUnderstanding // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.audioUnderstanding|{}audioUnderstanding[0]
+        final fun <get-audioUnderstanding>(): com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.audioUnderstanding.<get-audioUnderstanding>|<get-audioUnderstanding>(){}[0]
+    final val hostReadiness // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.hostReadiness|{}hostReadiness[0]
+        final fun <get-hostReadiness>(): com.myadidi.universalai.connector/UniversalAiMediaHostReadiness // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.hostReadiness.<get-hostReadiness>|<get-hostReadiness>(){}[0]
+    final val imageInput // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.imageInput|{}imageInput[0]
+        final fun <get-imageInput>(): com.myadidi.universalai.connector/UniversalAiMediaCapabilityEvidence // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.imageInput.<get-imageInput>|<get-imageInput>(){}[0]
+    final val target // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.target|{}target[0]
+        final fun <get-target>(): com.myadidi.universalai.connector.contract/UniversalAiTarget // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.target.<get-target>|<get-target>(){}[0]
+
+    final fun toString(): kotlin/String // com.myadidi.universalai.connector/UniversalAiMediaCapabilitySnapshot.toString|toString(){}[0]
 }
 
 final class com.myadidi.universalai.connector/UniversalAiProviderConfiguration { // com.myadidi.universalai.connector/UniversalAiProviderConfiguration|null[0]
@@ -648,6 +758,14 @@ final value class com.myadidi.universalai.connector.contract/UniversalAiCapabili
     final fun toString(): kotlin/String // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.toString|toString(){}[0]
 
     final object Companion { // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.Companion|null[0]
+        final val AudioInput // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.Companion.AudioInput|{}AudioInput[0]
+            final fun <get-AudioInput>(): com.myadidi.universalai.connector.contract/UniversalAiCapabilityName // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.Companion.AudioInput.<get-AudioInput>|<get-AudioInput>(){}[0]
+        final val AudioTranscription // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.Companion.AudioTranscription|{}AudioTranscription[0]
+            final fun <get-AudioTranscription>(): com.myadidi.universalai.connector.contract/UniversalAiCapabilityName // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.Companion.AudioTranscription.<get-AudioTranscription>|<get-AudioTranscription>(){}[0]
+        final val AudioUnderstanding // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.Companion.AudioUnderstanding|{}AudioUnderstanding[0]
+            final fun <get-AudioUnderstanding>(): com.myadidi.universalai.connector.contract/UniversalAiCapabilityName // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.Companion.AudioUnderstanding.<get-AudioUnderstanding>|<get-AudioUnderstanding>(){}[0]
+        final val ImageInput // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.Companion.ImageInput|{}ImageInput[0]
+            final fun <get-ImageInput>(): com.myadidi.universalai.connector.contract/UniversalAiCapabilityName // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.Companion.ImageInput.<get-ImageInput>|<get-ImageInput>(){}[0]
         final val Streaming // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.Companion.Streaming|{}Streaming[0]
             final fun <get-Streaming>(): com.myadidi.universalai.connector.contract/UniversalAiCapabilityName // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.Companion.Streaming.<get-Streaming>|<get-Streaming>(){}[0]
         final val StructuredOutput // com.myadidi.universalai.connector.contract/UniversalAiCapabilityName.Companion.StructuredOutput|{}StructuredOutput[0]
@@ -937,6 +1055,53 @@ sealed class com.myadidi.universalai.connector.contract.extension/ExtensionValue
         final fun equals(kotlin/Any?): kotlin/Boolean // com.myadidi.universalai.connector.contract.extension/ExtensionValue.Null.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // com.myadidi.universalai.connector.contract.extension/ExtensionValue.Null.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // com.myadidi.universalai.connector.contract.extension/ExtensionValue.Null.toString|toString(){}[0]
+    }
+}
+
+sealed class com.myadidi.universalai.connector.contract/UniversalAiContentPart { // com.myadidi.universalai.connector.contract/UniversalAiContentPart|null[0]
+    final class Audio : com.myadidi.universalai.connector.contract/UniversalAiContentPart { // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Audio|null[0]
+        constructor <init>(kotlin/String, kotlin/ByteArray, kotlin/Long? = ...) // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Audio.<init>|<init>(kotlin.String;kotlin.ByteArray;kotlin.Long?){}[0]
+
+        final val bytes // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Audio.bytes|{}bytes[0]
+            final fun <get-bytes>(): kotlin/ByteArray // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Audio.bytes.<get-bytes>|<get-bytes>(){}[0]
+        final val durationMillis // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Audio.durationMillis|{}durationMillis[0]
+            final fun <get-durationMillis>(): kotlin/Long? // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Audio.durationMillis.<get-durationMillis>|<get-durationMillis>(){}[0]
+        final val mimeType // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Audio.mimeType|{}mimeType[0]
+            final fun <get-mimeType>(): kotlin/String // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Audio.mimeType.<get-mimeType>|<get-mimeType>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Audio.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Audio.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Audio.toString|toString(){}[0]
+    }
+
+    final class Image : com.myadidi.universalai.connector.contract/UniversalAiContentPart { // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image|null[0]
+        constructor <init>(kotlin/String, kotlin/ByteArray, kotlin/Int? = ..., kotlin/Int? = ...) // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image.<init>|<init>(kotlin.String;kotlin.ByteArray;kotlin.Int?;kotlin.Int?){}[0]
+
+        final val bytes // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image.bytes|{}bytes[0]
+            final fun <get-bytes>(): kotlin/ByteArray // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image.bytes.<get-bytes>|<get-bytes>(){}[0]
+        final val height // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image.height|{}height[0]
+            final fun <get-height>(): kotlin/Int? // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image.height.<get-height>|<get-height>(){}[0]
+        final val mimeType // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image.mimeType|{}mimeType[0]
+            final fun <get-mimeType>(): kotlin/String // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image.mimeType.<get-mimeType>|<get-mimeType>(){}[0]
+        final val width // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image.width|{}width[0]
+            final fun <get-width>(): kotlin/Int? // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image.width.<get-width>|<get-width>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Image.toString|toString(){}[0]
+    }
+
+    final class Text : com.myadidi.universalai.connector.contract/UniversalAiContentPart { // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Text|null[0]
+        constructor <init>(kotlin/String) // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Text.<init>|<init>(kotlin.String){}[0]
+
+        final val text // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Text.text|{}text[0]
+            final fun <get-text>(): kotlin/String // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Text.text.<get-text>|<get-text>(){}[0]
+
+        final fun component1(): kotlin/String // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Text.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): com.myadidi.universalai.connector.contract/UniversalAiContentPart.Text // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Text.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Text.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Text.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.myadidi.universalai.connector.contract/UniversalAiContentPart.Text.toString|toString(){}[0]
     }
 }
 

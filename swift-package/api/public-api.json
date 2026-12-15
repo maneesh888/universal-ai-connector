@@ -145,6 +145,48 @@
       "generics": {},
       "availability": []
     },
+    "s:20UniversalAiConnector0aB11ContentPartO": {
+      "kind": "swift.enum",
+      "declaration": "enum UniversalAiContentPart",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB11ContentPartO11descriptionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var description: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB11ContentPartO12customMirrors0G0Vvp": {
+      "kind": "swift.property",
+      "declaration": "var customMirror: Mirror { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB11ContentPartO16debugDescriptionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var debugDescription: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB11ContentPartO4textyACSScACmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case text(String)",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB11ContentPartO5audioyAcA0ab5AudioD0VcACmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case audio(UniversalAiAudioContent)",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB11ContentPartO5imageyAcA0ab5ImageD0VcACmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case image(UniversalAiImageContent)",
+      "generics": {},
+      "availability": []
+    },
     "s:20UniversalAiConnector0aB11StreamEventV": {
       "kind": "swift.struct",
       "declaration": "struct UniversalAiStreamEvent",
@@ -232,6 +274,162 @@
     "s:20UniversalAiConnector0aB11StreamEventV9requestIdAA0ab7RequestG0VSgvp": {
       "kind": "swift.property",
       "declaration": "let requestId: UniversalAiRequestId?",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12AudioContentV": {
+      "kind": "swift.struct",
+      "declaration": "struct UniversalAiAudioContent",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12AudioContentV11descriptionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var description: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12AudioContentV12customMirrors0G0Vvp": {
+      "kind": "swift.property",
+      "declaration": "var customMirror: Mirror { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12AudioContentV14durationMilliss5Int64VSgvp": {
+      "kind": "swift.property",
+      "declaration": "let durationMillis: Int64?",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12AudioContentV16debugDescriptionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var debugDescription: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12AudioContentV4data10Foundation4DataVvp": {
+      "kind": "swift.property",
+      "declaration": "var data: Data { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12AudioContentV8mimeType4data14durationMillisACSS_10Foundation4DataVs5Int64VSgtKcfc": {
+      "kind": "swift.init",
+      "declaration": "init(mimeType: String, data: Data, durationMillis: Int64? = nil) throws",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12AudioContentV8mimeTypeSSvp": {
+      "kind": "swift.property",
+      "declaration": "let mimeType: String",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12AudioContentV9byteCountSivp": {
+      "kind": "swift.property",
+      "declaration": "var byteCount: Int { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ContentInputV": {
+      "kind": "swift.struct",
+      "declaration": "struct UniversalAiContentInput",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ContentInputV11descriptionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var description: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ContentInputV12customMirrors0G0Vvp": {
+      "kind": "swift.property",
+      "declaration": "var customMirror: Mirror { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ContentInputV16debugDescriptionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var debugDescription: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ContentInputV4role7contentAcA0abE4RoleV_SayAA0abD4PartOGtKcfc": {
+      "kind": "swift.init",
+      "declaration": "init(role: UniversalAiInputRole, content: [UniversalAiContentPart]) throws",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ContentInputV4roleAA0abE4RoleVvp": {
+      "kind": "swift.property",
+      "declaration": "let role: UniversalAiInputRole",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ContentInputV7contentSayAA0abD4PartOGvp": {
+      "kind": "swift.property",
+      "declaration": "let content: [UniversalAiContentPart]",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ImageContentV": {
+      "kind": "swift.struct",
+      "declaration": "struct UniversalAiImageContent",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ImageContentV11descriptionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var description: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ImageContentV12customMirrors0G0Vvp": {
+      "kind": "swift.property",
+      "declaration": "var customMirror: Mirror { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ImageContentV16debugDescriptionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var debugDescription: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ImageContentV4data10Foundation4DataVvp": {
+      "kind": "swift.property",
+      "declaration": "var data: Data { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ImageContentV5widthSiSgvp": {
+      "kind": "swift.property",
+      "declaration": "let width: Int?",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ImageContentV6heightSiSgvp": {
+      "kind": "swift.property",
+      "declaration": "let height: Int?",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ImageContentV8mimeType4data5width6heightACSS_10Foundation4DataVSiSgAKtKcfc": {
+      "kind": "swift.init",
+      "declaration": "init(mimeType: String, data: Data, width: Int? = nil, height: Int? = nil) throws",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ImageContentV8mimeTypeSSvp": {
+      "kind": "swift.property",
+      "declaration": "let mimeType: String",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB12ImageContentV9byteCountSivp": {
+      "kind": "swift.property",
+      "declaration": "var byteCount: Int { get }",
       "generics": {},
       "availability": []
     },
@@ -367,9 +565,33 @@
       "generics": {},
       "availability": []
     },
+    "s:20UniversalAiConnector0aB14CapabilityNameV10audioInputACvpZ": {
+      "kind": "swift.type.property",
+      "declaration": "static let audioInput: UniversalAiCapabilityName",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14CapabilityNameV10imageInputACvpZ": {
+      "kind": "swift.type.property",
+      "declaration": "static let imageInput: UniversalAiCapabilityName",
+      "generics": {},
+      "availability": []
+    },
     "s:20UniversalAiConnector0aB14CapabilityNameV16structuredOutputACvpZ": {
       "kind": "swift.type.property",
       "declaration": "static let structuredOutput: UniversalAiCapabilityName",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14CapabilityNameV18audioTranscriptionACvpZ": {
+      "kind": "swift.type.property",
+      "declaration": "static let audioTranscription: UniversalAiCapabilityName",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14CapabilityNameV18audioUnderstandingACvpZ": {
+      "kind": "swift.type.property",
+      "declaration": "static let audioUnderstanding: UniversalAiCapabilityName",
       "generics": {},
       "availability": []
     },
@@ -394,6 +616,126 @@
     "s:20UniversalAiConnector0aB14CapabilityNameV9streamingACvpZ": {
       "kind": "swift.type.property",
       "declaration": "static let streaming: UniversalAiCapabilityName",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV": {
+      "kind": "swift.struct",
+      "declaration": "struct UniversalAiContentRequest",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV10extensionsAA0aB10ExtensionsVvp": {
+      "kind": "swift.property",
+      "declaration": "let extensions: UniversalAiExtensions",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV10generationAA0aB20GenerationParametersVvp": {
+      "kind": "swift.property",
+      "declaration": "let generation: UniversalAiGenerationParameters",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV11descriptionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var description: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV12customMirrors0G0Vvp": {
+      "kind": "swift.property",
+      "declaration": "var customMirror: Mirror { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV14responseFormatAA0ab8ResponseG0Vvp": {
+      "kind": "swift.property",
+      "declaration": "let responseFormat: UniversalAiResponseFormat",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV15contractVersionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var contractVersion: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV16debugDescriptionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var debugDescription: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV22currentContractVersionSSvpZ": {
+      "kind": "swift.type.property",
+      "declaration": "static let currentContractVersion: String",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV5inputSayAA0abD5InputVGvp": {
+      "kind": "swift.property",
+      "declaration": "let input: [UniversalAiContentInput]",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV6target5input14responseFormat10generation10extensionsAcA0aB6TargetV_SayAA0abD5InputVGAA0ab8ResponseI0VAA0aB20GenerationParametersVAA0aB10ExtensionsVtKcfc": {
+      "kind": "swift.init",
+      "declaration": "init(target: UniversalAiTarget, input: [UniversalAiContentInput], responseFormat: UniversalAiResponseFormat = .plainText, generation: UniversalAiGenerationParameters = .default, extensions: UniversalAiExtensions = .empty) throws",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV6targetAA0aB6TargetVvp": {
+      "kind": "swift.property",
+      "declaration": "let target: UniversalAiTarget",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV6toJsonSSyKF": {
+      "kind": "swift.method",
+      "declaration": "func toJson() throws -> String",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14ContentRequestV8fromJsonyACSSKFZ": {
+      "kind": "swift.type.method",
+      "declaration": "static func fromJson(_ json: String) throws -> UniversalAiContentRequest",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14MediaOperationO": {
+      "kind": "swift.enum",
+      "declaration": "enum UniversalAiMediaOperation",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14MediaOperationO10audioInputyA2CmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case audioInput",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14MediaOperationO10imageInputyA2CmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case imageInput",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14MediaOperationO18audioTranscriptionyA2CmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case audioTranscription",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14MediaOperationO18audioUnderstandingyA2CmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case audioUnderstanding",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB14MediaOperationO8rawValueACSgSS_tcfc": {
+      "kind": "swift.init",
+      "declaration": "init?(rawValue: String)",
       "generics": {},
       "availability": []
     },
@@ -691,6 +1033,36 @@
       "generics": {},
       "availability": []
     },
+    "s:20UniversalAiConnector0aB18MediaHostReadinessO": {
+      "kind": "swift.enum",
+      "declaration": "enum UniversalAiMediaHostReadiness",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB18MediaHostReadinessO5readyyA2CmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case ready",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB18MediaHostReadinessO7unknownyA2CmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case unknown",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB18MediaHostReadinessO8notReadyyA2CmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case notReady",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB18MediaHostReadinessO8rawValueACSgSS_tcfc": {
+      "kind": "swift.init",
+      "declaration": "init?(rawValue: String)",
+      "generics": {},
+      "availability": []
+    },
     "s:20UniversalAiConnector0aB18ResponseFormatKindV": {
       "kind": "swift.struct",
       "declaration": "struct UniversalAiResponseFormatKind",
@@ -796,6 +1168,42 @@
     "s:20UniversalAiConnector0aB20GenerationParametersV7defaultACvpZ": {
       "kind": "swift.type.property",
       "declaration": "static let `default`: UniversalAiGenerationParameters",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB20MediaCapabilityStateO": {
+      "kind": "swift.enum",
+      "declaration": "enum UniversalAiMediaCapabilityState",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB20MediaCapabilityStateO11unsupportedyA2CmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case unsupported",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB20MediaCapabilityStateO7unknownyA2CmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case unknown",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB20MediaCapabilityStateO8notReadyyA2CmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case notReady",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB20MediaCapabilityStateO8rawValueACSgSS_tcfc": {
+      "kind": "swift.init",
+      "declaration": "init?(rawValue: String)",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB20MediaCapabilityStateO9supportedyA2CmF": {
+      "kind": "swift.enum.case",
+      "declaration": "case supported",
       "generics": {},
       "availability": []
     },
@@ -952,6 +1360,96 @@
     "s:20UniversalAiConnector0aB23ContractValidationErrorV7messageSSvp": {
       "kind": "swift.property",
       "declaration": "let message: String",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV": {
+      "kind": "swift.struct",
+      "declaration": "struct UniversalAiMediaCapabilityEvidence",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV13hostReadinessAA0abd4HostH0Ovp": {
+      "kind": "swift.property",
+      "declaration": "let hostReadiness: UniversalAiMediaHostReadiness",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV13modelEndpointAA0abE12SupportStateOvp": {
+      "kind": "swift.property",
+      "declaration": "let modelEndpoint: UniversalAiCapabilitySupportState",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV5stateAA0abdE5StateOvp": {
+      "kind": "swift.property",
+      "declaration": "let state: UniversalAiMediaCapabilityState",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV9connectorAA0abE12SupportStateOvp": {
+      "kind": "swift.property",
+      "declaration": "let connector: UniversalAiCapabilitySupportState",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV": {
+      "kind": "swift.struct",
+      "declaration": "struct UniversalAiMediaCapabilitySnapshot",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV10audioInputAA0abdE8EvidenceVvp": {
+      "kind": "swift.property",
+      "declaration": "let audioInput: UniversalAiMediaCapabilityEvidence",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV10imageInputAA0abdE8EvidenceVvp": {
+      "kind": "swift.property",
+      "declaration": "let imageInput: UniversalAiMediaCapabilityEvidence",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV11descriptionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var description: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV12customMirrors0H0Vvp": {
+      "kind": "swift.property",
+      "declaration": "var customMirror: Mirror { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV13hostReadinessAA0abd4HostH0Ovp": {
+      "kind": "swift.property",
+      "declaration": "let hostReadiness: UniversalAiMediaHostReadiness",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV16debugDescriptionSSvp": {
+      "kind": "swift.property",
+      "declaration": "var debugDescription: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV18audioTranscriptionAA0abdE8EvidenceVvp": {
+      "kind": "swift.property",
+      "declaration": "let audioTranscription: UniversalAiMediaCapabilityEvidence",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV18audioUnderstandingAA0abdE8EvidenceVvp": {
+      "kind": "swift.property",
+      "declaration": "let audioUnderstanding: UniversalAiMediaCapabilityEvidence",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV6targetAA0aB6TargetVvp": {
+      "kind": "swift.property",
+      "declaration": "let target: UniversalAiTarget",
       "generics": {},
       "availability": []
     },
@@ -1555,15 +2053,33 @@
       "generics": {},
       "availability": []
     },
+    "s:20UniversalAiConnectorAAC17mediaCapabilities3for13hostReadinessAA0aB23MediaCapabilitySnapshotVAA0aB6TargetV_AA0abi4HostH0OtYaKF": {
+      "kind": "swift.method",
+      "declaration": "func mediaCapabilities(for target: UniversalAiTarget, hostReadiness: UniversalAiMediaHostReadiness = .unknown) async throws -> UniversalAiMediaCapabilitySnapshot",
+      "generics": {},
+      "availability": []
+    },
     "s:20UniversalAiConnectorAAC5closeyyF": {
       "kind": "swift.method",
       "declaration": "func close()",
       "generics": {},
       "availability": []
     },
+    "s:20UniversalAiConnectorAAC6stream7requestScsyAA0aB11StreamEventVs5Error_pGAA0aB14ContentRequestV_tF": {
+      "kind": "swift.method",
+      "declaration": "func stream(request: UniversalAiContentRequest) -> AsyncThrowingStream<UniversalAiStreamEvent, any Error>",
+      "generics": {},
+      "availability": []
+    },
     "s:20UniversalAiConnectorAAC6stream7requestScsyAA0aB11StreamEventVs5Error_pGAA0aB7RequestV_tF": {
       "kind": "swift.method",
       "declaration": "func stream(request: UniversalAiRequest) -> AsyncThrowingStream<UniversalAiStreamEvent, any Error>",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnectorAAC7respond2toAA0aB8ResponseVAA0aB14ContentRequestV_tYaKF": {
+      "kind": "swift.method",
+      "declaration": "func respond(to request: UniversalAiContentRequest) async throws -> UniversalAiResponse",
       "generics": {},
       "availability": []
     },
@@ -1576,6 +2092,12 @@
     "s:20UniversalAiConnectorAAC7versionSSvp": {
       "kind": "swift.property",
       "declaration": "var version: String { get }",
+      "generics": {},
+      "availability": []
+    },
+    "s:20UniversalAiConnectorAAC9isCurrent_3for13hostReadinessSbAA0aB23MediaCapabilitySnapshotV_AA0aB6TargetVAA0abi4HostH0OtF": {
+      "kind": "swift.method",
+      "declaration": "func isCurrent(_ snapshot: UniversalAiMediaCapabilitySnapshot, for target: UniversalAiTarget, hostReadiness: UniversalAiMediaHostReadiness) -> Bool",
       "generics": {},
       "availability": []
     },
@@ -1703,6 +2225,36 @@
     },
     {
       "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB11ContentPartO",
+      "target": "s:SQ",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB11ContentPartO",
+      "target": "s:s17CustomReflectableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB11ContentPartO",
+      "target": "s:s23CustomStringConvertibleP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB11ContentPartO",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB11ContentPartO",
+      "target": "s:s8SendableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
       "source": "s:20UniversalAiConnector0aB11StreamEventV",
       "target": "s:SQ",
       "constraints": []
@@ -1710,6 +2262,96 @@
     {
       "kind": "conformsTo",
       "source": "s:20UniversalAiConnector0aB11StreamEventV",
+      "target": "s:s8SendableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV",
+      "target": "s:SQ",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV",
+      "target": "s:s17CustomReflectableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV",
+      "target": "s:s23CustomStringConvertibleP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV",
+      "target": "s:s8SendableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12ContentInputV",
+      "target": "s:SQ",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12ContentInputV",
+      "target": "s:s17CustomReflectableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12ContentInputV",
+      "target": "s:s23CustomStringConvertibleP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12ContentInputV",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12ContentInputV",
+      "target": "s:s8SendableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV",
+      "target": "s:SQ",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV",
+      "target": "s:s17CustomReflectableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV",
+      "target": "s:s23CustomStringConvertibleP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV",
       "target": "s:s8SendableP",
       "constraints": []
     },
@@ -1758,6 +2400,60 @@
     {
       "kind": "conformsTo",
       "source": "s:20UniversalAiConnector0aB14CapabilityNameV",
+      "target": "s:s8SendableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "target": "s:SQ",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "target": "s:s17CustomReflectableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "target": "s:s23CustomStringConvertibleP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "target": "s:s8SendableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB14MediaOperationO",
+      "target": "s:SH",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB14MediaOperationO",
+      "target": "s:SQ",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB14MediaOperationO",
+      "target": "s:SY",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB14MediaOperationO",
       "target": "s:s8SendableP",
       "constraints": []
     },
@@ -1895,6 +2591,30 @@
     },
     {
       "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB18MediaHostReadinessO",
+      "target": "s:SH",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB18MediaHostReadinessO",
+      "target": "s:SQ",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB18MediaHostReadinessO",
+      "target": "s:SY",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB18MediaHostReadinessO",
+      "target": "s:s8SendableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
       "source": "s:20UniversalAiConnector0aB18ResponseFormatKindV",
       "target": "s:SH",
       "constraints": []
@@ -1944,6 +2664,30 @@
     {
       "kind": "conformsTo",
       "source": "s:20UniversalAiConnector0aB20GenerationParametersV",
+      "target": "s:s8SendableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB20MediaCapabilityStateO",
+      "target": "s:SH",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB20MediaCapabilityStateO",
+      "target": "s:SQ",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB20MediaCapabilityStateO",
+      "target": "s:SY",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB20MediaCapabilityStateO",
       "target": "s:s8SendableP",
       "constraints": []
     },
@@ -2022,6 +2766,42 @@
     {
       "kind": "conformsTo",
       "source": "s:20UniversalAiConnector0aB23ContractValidationErrorV",
+      "target": "s:s8SendableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV",
+      "target": "s:SQ",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV",
+      "target": "s:s8SendableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
+      "target": "s:s17CustomReflectableP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
+      "target": "s:s23CustomStringConvertibleP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
+      "target": "s:s28CustomDebugStringConvertibleP",
+      "constraints": []
+    },
+    {
+      "kind": "conformsTo",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
       "target": "s:s8SendableP",
       "constraints": []
     },
@@ -2375,6 +3155,42 @@
     },
     {
       "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB11ContentPartO11descriptionSSvp",
+      "target": "s:20UniversalAiConnector0aB11ContentPartO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB11ContentPartO12customMirrors0G0Vvp",
+      "target": "s:20UniversalAiConnector0aB11ContentPartO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB11ContentPartO16debugDescriptionSSvp",
+      "target": "s:20UniversalAiConnector0aB11ContentPartO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB11ContentPartO4textyACSScACmF",
+      "target": "s:20UniversalAiConnector0aB11ContentPartO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB11ContentPartO5audioyAcA0ab5AudioD0VcACmF",
+      "target": "s:20UniversalAiConnector0aB11ContentPartO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB11ContentPartO5imageyAcA0ab5ImageD0VcACmF",
+      "target": "s:20UniversalAiConnector0aB11ContentPartO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
       "source": "s:20UniversalAiConnector0aB11StreamEventV10extensionsAA0aB10ExtensionsVvp",
       "target": "s:20UniversalAiConnector0aB11StreamEventV",
       "constraints": []
@@ -2455,6 +3271,144 @@
       "kind": "memberOf",
       "source": "s:20UniversalAiConnector0aB11StreamEventV9requestIdAA0ab7RequestG0VSgvp",
       "target": "s:20UniversalAiConnector0aB11StreamEventV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV11descriptionSSvp",
+      "target": "s:20UniversalAiConnector0aB12AudioContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV12customMirrors0G0Vvp",
+      "target": "s:20UniversalAiConnector0aB12AudioContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV14durationMilliss5Int64VSgvp",
+      "target": "s:20UniversalAiConnector0aB12AudioContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV16debugDescriptionSSvp",
+      "target": "s:20UniversalAiConnector0aB12AudioContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV4data10Foundation4DataVvp",
+      "target": "s:20UniversalAiConnector0aB12AudioContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV8mimeType4data14durationMillisACSS_10Foundation4DataVs5Int64VSgtKcfc",
+      "target": "s:20UniversalAiConnector0aB12AudioContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV8mimeTypeSSvp",
+      "target": "s:20UniversalAiConnector0aB12AudioContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12AudioContentV9byteCountSivp",
+      "target": "s:20UniversalAiConnector0aB12AudioContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ContentInputV11descriptionSSvp",
+      "target": "s:20UniversalAiConnector0aB12ContentInputV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ContentInputV12customMirrors0G0Vvp",
+      "target": "s:20UniversalAiConnector0aB12ContentInputV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ContentInputV16debugDescriptionSSvp",
+      "target": "s:20UniversalAiConnector0aB12ContentInputV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ContentInputV4role7contentAcA0abE4RoleV_SayAA0abD4PartOGtKcfc",
+      "target": "s:20UniversalAiConnector0aB12ContentInputV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ContentInputV4roleAA0abE4RoleVvp",
+      "target": "s:20UniversalAiConnector0aB12ContentInputV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ContentInputV7contentSayAA0abD4PartOGvp",
+      "target": "s:20UniversalAiConnector0aB12ContentInputV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV11descriptionSSvp",
+      "target": "s:20UniversalAiConnector0aB12ImageContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV12customMirrors0G0Vvp",
+      "target": "s:20UniversalAiConnector0aB12ImageContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV16debugDescriptionSSvp",
+      "target": "s:20UniversalAiConnector0aB12ImageContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV4data10Foundation4DataVvp",
+      "target": "s:20UniversalAiConnector0aB12ImageContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV5widthSiSgvp",
+      "target": "s:20UniversalAiConnector0aB12ImageContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV6heightSiSgvp",
+      "target": "s:20UniversalAiConnector0aB12ImageContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV8mimeType4data5width6heightACSS_10Foundation4DataVSiSgAKtKcfc",
+      "target": "s:20UniversalAiConnector0aB12ImageContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV8mimeTypeSSvp",
+      "target": "s:20UniversalAiConnector0aB12ImageContentV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB12ImageContentV9byteCountSivp",
+      "target": "s:20UniversalAiConnector0aB12ImageContentV",
       "constraints": []
     },
     {
@@ -2573,7 +3527,31 @@
     },
     {
       "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14CapabilityNameV10audioInputACvpZ",
+      "target": "s:20UniversalAiConnector0aB14CapabilityNameV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14CapabilityNameV10imageInputACvpZ",
+      "target": "s:20UniversalAiConnector0aB14CapabilityNameV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
       "source": "s:20UniversalAiConnector0aB14CapabilityNameV16structuredOutputACvpZ",
+      "target": "s:20UniversalAiConnector0aB14CapabilityNameV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14CapabilityNameV18audioTranscriptionACvpZ",
+      "target": "s:20UniversalAiConnector0aB14CapabilityNameV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14CapabilityNameV18audioUnderstandingACvpZ",
       "target": "s:20UniversalAiConnector0aB14CapabilityNameV",
       "constraints": []
     },
@@ -2599,6 +3577,114 @@
       "kind": "memberOf",
       "source": "s:20UniversalAiConnector0aB14CapabilityNameV9streamingACvpZ",
       "target": "s:20UniversalAiConnector0aB14CapabilityNameV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV10extensionsAA0aB10ExtensionsVvp",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV10generationAA0aB20GenerationParametersVvp",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV11descriptionSSvp",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV12customMirrors0G0Vvp",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV14responseFormatAA0ab8ResponseG0Vvp",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV15contractVersionSSvp",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV16debugDescriptionSSvp",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV22currentContractVersionSSvpZ",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV5inputSayAA0abD5InputVGvp",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV6target5input14responseFormat10generation10extensionsAcA0aB6TargetV_SayAA0abD5InputVGAA0ab8ResponseI0VAA0aB20GenerationParametersVAA0aB10ExtensionsVtKcfc",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV6targetAA0aB6TargetVvp",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV6toJsonSSyKF",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14ContentRequestV8fromJsonyACSSKFZ",
+      "target": "s:20UniversalAiConnector0aB14ContentRequestV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14MediaOperationO10audioInputyA2CmF",
+      "target": "s:20UniversalAiConnector0aB14MediaOperationO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14MediaOperationO10imageInputyA2CmF",
+      "target": "s:20UniversalAiConnector0aB14MediaOperationO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14MediaOperationO18audioTranscriptionyA2CmF",
+      "target": "s:20UniversalAiConnector0aB14MediaOperationO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14MediaOperationO18audioUnderstandingyA2CmF",
+      "target": "s:20UniversalAiConnector0aB14MediaOperationO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB14MediaOperationO8rawValueACSgSS_tcfc",
+      "target": "s:20UniversalAiConnector0aB14MediaOperationO",
       "constraints": []
     },
     {
@@ -2849,6 +3935,30 @@
     },
     {
       "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB18MediaHostReadinessO5readyyA2CmF",
+      "target": "s:20UniversalAiConnector0aB18MediaHostReadinessO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB18MediaHostReadinessO7unknownyA2CmF",
+      "target": "s:20UniversalAiConnector0aB18MediaHostReadinessO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB18MediaHostReadinessO8notReadyyA2CmF",
+      "target": "s:20UniversalAiConnector0aB18MediaHostReadinessO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB18MediaHostReadinessO8rawValueACSgSS_tcfc",
+      "target": "s:20UniversalAiConnector0aB18MediaHostReadinessO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
       "source": "s:20UniversalAiConnector0aB18ResponseFormatKindV10jsonSchemaACvpZ",
       "target": "s:20UniversalAiConnector0aB18ResponseFormatKindV",
       "constraints": []
@@ -2935,6 +4045,36 @@
       "kind": "memberOf",
       "source": "s:20UniversalAiConnector0aB20GenerationParametersV7defaultACvpZ",
       "target": "s:20UniversalAiConnector0aB20GenerationParametersV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB20MediaCapabilityStateO11unsupportedyA2CmF",
+      "target": "s:20UniversalAiConnector0aB20MediaCapabilityStateO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB20MediaCapabilityStateO7unknownyA2CmF",
+      "target": "s:20UniversalAiConnector0aB20MediaCapabilityStateO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB20MediaCapabilityStateO8notReadyyA2CmF",
+      "target": "s:20UniversalAiConnector0aB20MediaCapabilityStateO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB20MediaCapabilityStateO8rawValueACSgSS_tcfc",
+      "target": "s:20UniversalAiConnector0aB20MediaCapabilityStateO",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB20MediaCapabilityStateO9supportedyA2CmF",
+      "target": "s:20UniversalAiConnector0aB20MediaCapabilityStateO",
       "constraints": []
     },
     {
@@ -3055,6 +4195,84 @@
       "kind": "memberOf",
       "source": "s:20UniversalAiConnector0aB23ContractValidationErrorV7messageSSvp",
       "target": "s:20UniversalAiConnector0aB23ContractValidationErrorV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV13hostReadinessAA0abd4HostH0Ovp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV13modelEndpointAA0abE12SupportStateOvp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV5stateAA0abdE5StateOvp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV9connectorAA0abE12SupportStateOvp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilityEvidenceV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV10audioInputAA0abdE8EvidenceVvp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV10imageInputAA0abdE8EvidenceVvp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV11descriptionSSvp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV12customMirrors0H0Vvp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV13hostReadinessAA0abd4HostH0Ovp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV16debugDescriptionSSvp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV18audioTranscriptionAA0abdE8EvidenceVvp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV18audioUnderstandingAA0abdE8EvidenceVvp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV6targetAA0aB6TargetVvp",
+      "target": "s:20UniversalAiConnector0aB23MediaCapabilitySnapshotV",
       "constraints": []
     },
     {
@@ -3563,13 +4781,31 @@
     },
     {
       "kind": "memberOf",
+      "source": "s:20UniversalAiConnectorAAC17mediaCapabilities3for13hostReadinessAA0aB23MediaCapabilitySnapshotVAA0aB6TargetV_AA0abi4HostH0OtYaKF",
+      "target": "s:20UniversalAiConnectorAAC",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
       "source": "s:20UniversalAiConnectorAAC5closeyyF",
       "target": "s:20UniversalAiConnectorAAC",
       "constraints": []
     },
     {
       "kind": "memberOf",
+      "source": "s:20UniversalAiConnectorAAC6stream7requestScsyAA0aB11StreamEventVs5Error_pGAA0aB14ContentRequestV_tF",
+      "target": "s:20UniversalAiConnectorAAC",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
       "source": "s:20UniversalAiConnectorAAC6stream7requestScsyAA0aB11StreamEventVs5Error_pGAA0aB7RequestV_tF",
+      "target": "s:20UniversalAiConnectorAAC",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnectorAAC7respond2toAA0aB8ResponseVAA0aB14ContentRequestV_tYaKF",
       "target": "s:20UniversalAiConnectorAAC",
       "constraints": []
     },
@@ -3582,6 +4818,12 @@
     {
       "kind": "memberOf",
       "source": "s:20UniversalAiConnectorAAC7versionSSvp",
+      "target": "s:20UniversalAiConnectorAAC",
+      "constraints": []
+    },
+    {
+      "kind": "memberOf",
+      "source": "s:20UniversalAiConnectorAAC9isCurrent_3for13hostReadinessSbAA0aB23MediaCapabilitySnapshotV_AA0aB6TargetVAA0abi4HostH0OtF",
       "target": "s:20UniversalAiConnectorAAC",
       "constraints": []
     },

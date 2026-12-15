@@ -2,11 +2,12 @@
 
 ## Status and activation gate
 
-Status: `In progress`; P8-A through P8-D are authoritative. P8-J independent Apple candidate freeze follows locally verified P8-G implementation under the November 2 end-to-end release request. P8-F credentialed acceptance remains pending private owner input; it does not block SwiftPM. This sequencing exception does not mark E/F/G complete before acceptance or weaken any publication gate.
+Status: `Paused` under the November 5 sequential P10 reprioritization; P8-A through P8-D are authoritative. P8-J independent Apple candidate freeze follows locally verified P8-G implementation under the November 2 end-to-end release request. P8-F credentialed acceptance remains pending private owner input; it does not block SwiftPM. This sequencing exception does not mark E/F/G complete before acceptance or weaken any publication gate.
 
-P0-P7 and P8-A through P8-D are authoritative. PR #88 merged as `047169abbcb1438adfe29f9c8acb0c08fa9ed646` and resulting-main CI run 40956077878 passed. P8 remains the sole roadmap milestone marked `In progress`.
-P8-G implementation is locally verified with proposed acceptance pending the candidate's Release
-gates; P8-J Apple candidate freeze is active. P8-H/P8-I/P8-K/P8-L remain `Not started`, and P9 remains inactive until P8 closes
+P0-P7 and P8-A through P8-D are authoritative. PR #88 merged as `047169abbcb1438adfe29f9c8acb0c08fa9ed646` and resulting-main CI run 40956077878 passed. P8 is unfinished and paused while P10 is the sole roadmap milestone marked `In progress`.
+P8-G implementation and P8-J freeze records remain subject to their original acceptance; the unsigned
+`0.1.0-alpha.0.p8.1` SwiftPM prerelease is public with hosted-consumer proof. No unfinished package
+is marked complete by this pause. P8-H/P8-I/P8-K/P8-L remain `Not started`, and P9 remains inactive until P8 closes
 authoritatively. On November 2 the owner approved a first public library prerelease at
 `0.1.0-alpha.0.p8.1`: Maven Central under `com.myadidi` and GitHub-hosted iOS SwiftPM,
 with unsigned iOS XCFrameworks. Desktop publication is deferred from that release, not

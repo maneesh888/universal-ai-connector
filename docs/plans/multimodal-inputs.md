@@ -2,21 +2,23 @@
 
 ## Status and activation gate
 
-Status: `Planned`; P10 is not active.
+Status: **P10-A closing candidate**; P10-B/C/D not started. P10-A becomes authoritative only
+after its exact-head full and affected live checks, independent review, required CI, guarded
+merge and resulting-main inspection. The closing PR brief owns self-referential SHA/CI evidence.
 
-P0-P7 are completed, P8 is in progress, P9 is not started, and P10 is a post-alpha roadmap item. This plan
-records the future priority without activating a milestone or changing the shipped text-only
-contract. P10 may become the sole roadmap milestone marked `In progress` only in a separate P10-A
-change after the preceding milestones have completed.
+The November 5, 2026 owner instruction explicitly selects sequential image/audio delivery through
+research, implementation, testing and guarded merge before on-device work. This P10-A candidate
+activates P10 as the sole active milestone ahead of unfinished P8/P9. P8 is paused with Maven owner
+input and other acceptance still pending; P9 is not started. No release or distribution acceptance
+is waived. P11/P12 remain inactive and no native SDK/runtime is introduced here.
 
-Research date: **2026-11-05**. Status: **Researched; delivery planned**. Current official-source findings
-and both independent research inputs are reconciled below. This activates no implementation;
-milestone effect: **none**.
+Research date: **2026-11-05**. The researched scope below is retained. P10-A implements only the
+contract and safety foundation; actual provider image/audio paths require subsequent bounded
+packages and targeted proof. [ADR 0010](../adr/0010-multimodal-request-foundation.md) records the
+additive request-family version, prepared-byte limits, capability layers and fail-closed behavior.
 
-The separate [on-device research track](on-device-model-integration.md) covers P11 native OS models
-and P12 downloaded runtimes. Those adapters are not prerequisites for researching this contract,
-and media support does not follow automatically from local text inference. Roadmap activation
-order remains unchanged.
+The separate [on-device research track](on-device-model-integration.md) remains future work after
+P10 completion. Shared capability semantics are not evidence of an installed on-device adapter.
 
 ## Objective
 
@@ -99,7 +101,7 @@ The following are not P10 acceptance and require separately activated packages:
 
 ## Proposed work packages
 
-Execute one package at a time only after P10 activation.
+Execute one package at a time. P10-A is active; completing its acceptance activates no later package automatically.
 
 ### P10-A: Multimodal contract and safety decisions
 
@@ -215,8 +217,9 @@ No terms are accepted or privacy guarantees newly asserted by this research.
 
 ## Goal register
 
-All delivery goals below remain **Not started**. Keep image and audio acceptance independently
-visible, even where they share the contract and lifecycle foundation.
+MEDIA-01 and MEDIA-02 are **Proposed complete** in the P10-A closing candidate, subject to the
+acceptance gates above. All image, audio and cross-media delivery goals
+remain **Not started**. Keep their acceptance independently visible.
 
 | ID | Package / goal | Depends on | Observable acceptance |
 |---|---|---|---|
@@ -231,8 +234,8 @@ visible, even where they share the contract and lifecycle foundation.
 
 ## Decisions needed before implementation
 
-- **Activation:** keep the existing post-P8/P9 order, or explicitly reprioritize P10 in a separate
-  activation change. Research does not silently pause/complete P8 or create two active milestones.
+- **Activation resolved (November 5):** sequential P10 first, then P11, under the owner instruction
+  recorded above. P8 is paused unfinished and P9 remains not started; no parallel active milestone.
 - **First image path:** select one supported provider/model and source form based on current
   documentation and available targeted proof. Existing text-adapter coverage alone is insufficient.
 - **Audio task:** choose transcription, provider-native understanding, or separately bounded
@@ -305,3 +308,58 @@ as a permanent capability catalogue.
 - [Gemini audio understanding](https://ai.google.dev/gemini-api/docs/audio)
 - [Android Prompt API input setup](https://developers.google.com/ml-kit/genai/prompt/android/get-started)
 - Native/model-engine sources and platform constraints are maintained in the [on-device track](on-device-model-integration.md).
+
+## P10-A candidate API and proof boundary
+
+The foundation adds `UniversalAiContentRequest` to the existing clients. Its request-only JSON
+major is `2`; V1 text requests, responses and stream events remain unchanged. See
+[ADR 0010](../adr/0010-multimodal-request-foundation.md) and the authoritative
+[V2 schema](../../contracts/schemas/v2/content-request.schema.json). All current image/audio
+paths reject with `unsupported_media`; this package establishes no provider media capability.
+
+Hosts query the selected model before enabling media features. Kotlin example:
+
+```kotlin
+val snapshot = connector.mediaCapabilities(target, UniversalAiMediaHostReadiness.READY)
+val allowImageInput = snapshot.imageInput.state == UniversalAiMediaCapabilityState.SUPPORTED
+// Requery after selection/preparation changes. Request validation always runs independently.
+```
+
+Equivalent Swift:
+
+```swift
+let snapshot = try await connector.mediaCapabilities(for: target, hostReadiness: .ready)
+let allowImageInput = snapshot.imageInput.state == .supported
+```
+
+Both examples currently yield `false`: model/endpoint evidence is unknown and connector media
+support is unsupported. That does not mean the upstream model lacks vision or audio. The snapshot
+separates `imageInput`, `audioInput`, `audioTranscription`, and `audioUnderstanding`; a transcript
+is not evidence of native audio understanding. Endpoint/API/adapter configuration is immutable
+within a client. Replacing the client, changing the exact target or readiness, or changing evidence
+invalidates the previous snapshot; `isCurrent` is a data-only check against the latest host state.
+Neither capability query nor validity check probes a model or resolves credentials.
+
+Requests own bounded byte snapshots and cannot accept a caller's cached snapshot as authority.
+Unknown capability and not-ready failures have distinct stable codes `media_capability_unknown`
+and `media_not_ready`, with zero engine/credential/HTTP dispatch. Each Kotlin stream collection rechecks
+current evidence; it does not retain a rejected media request. Swift retains its existing eager,
+single-consumer stream semantics. Explicit `toJson` contains media and remains caller-owned data
+that must never be logged. No decoded-format, transcription, physical-device, native-runtime,
+provider-media or new release/distribution proof is claimed by P10-A.
+
+### Foundation closeout scope
+
+P10-A advances P10 through MEDIA-01/02 only: additive typed models and same-client overloads,
+immutable prepared bytes, governed request-family 2 with retained V1 conformance, layered selected-
+model snapshots, stable fail-closed errors and zero-dispatch proof. The 21-fixture V2 source bundle
+and exact multiplatform mirror are checked for schema/semantic agreement and documented rejection
+codes/paths. Kotlin, Swift, Android-host and iOS Simulator proof must pass along with the unchanged
+external host consumers and deliberately reviewed additive API baselines before this closeout is
+accepted. Normal pre-push text-provider gates remain required for the shared-client changes;
+passing those tests does not establish any provider media support.
+
+P10-B must separately activate and pin the image provider/endpoint/model/source intersection.
+P10-C must separately decide transcription versus audio understanding before implementing that
+operation. P10-D owns final cross-media acceptance. P10 itself remains unfinished, and this change
+authorizes no P11 implementation or artifact publication.

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:universal-ai-connector:contract:v2:content-request",
+  "title": "Universal AI Connector typed-content request family 2",
+  "description": "Request-only major. V1 outputs and components remain unchanged. Byte/base64 canonicality, Unicode, fixed blank-text semantics (Unicode White_Space plus U+001C-U+001F for safe V1 lowering), role/media admission, combined per-item text bytes, aggregate part/raw-byte and complete document budgets require semantic validation. MIME and dimensions/duration are unverified host declarations.",
+  "type": "object",
+  "properties": {
+    "contractVersion": {
+      "const": "2"
+    },
+    "target": {
+      "$ref": "urn:universal-ai-connector:contract:v1:model-target"
+    },
+    "input": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "role": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "content": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "type": {
+                      "const": "text"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 262144
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "text"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "type": {
+                      "const": "image"
+                    },
+                    "mimeType": {
+                      "enum": [
+                        "image/jpeg",
+                        "image/png"
+                      ]
+                    },
+                    "data": {
+                      "type": "string",
+                      "maxLength": 349528
+                    },
+                    "width": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 4096
+                    },
+                    "height": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 4096
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "mimeType",
+                    "data"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "source"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "url"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "uri"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "path"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "fileId"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "file_id"
+                        ]
+                      }
+                    ]
+                  },
+                  "anyOf": [
+                    {
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "width"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "height"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "required": [
+                        "width",
+                        "height"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "type": {
+                      "const": "audio"
+                    },
+                    "mimeType": {
+                      "enum": [
+                        "audio/wav",
+                        "audio/mpeg"
+                      ]
+                    },
+                    "data": {
+                      "type": "string",
+                      "maxLength": 349528
+                    },
+                    "durationMillis": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 60000
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "mimeType",
+                    "data"
+                  ],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "source"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "url"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "uri"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "path"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "fileId"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "file_id"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ]
+      }
+    },
+    "responseFormat": {
+      "$ref": "urn:universal-ai-connector:contract:v1:response-format"
+    },
+    "generation": {
+      "$ref": "urn:universal-ai-connector:contract:v1:generation-parameters"
+    },
+    "extensions": {
+      "$ref": "urn:universal-ai-connector:contract:v1:extensions"
+    }
+  },
+  "required": [
+    "contractVersion",
+    "target",
+    "input"
+  ],
+  "additionalProperties": true
+}
