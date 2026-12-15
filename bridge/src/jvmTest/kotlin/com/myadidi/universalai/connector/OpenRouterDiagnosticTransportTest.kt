@@ -24,7 +24,12 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.boolean
+import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -92,7 +97,14 @@ class OpenRouterDiagnosticTransportTest {
         val bytes = ByteArray(100_000) { 'x'.code.toByte() }
         val fake = FakeTransport(429, bytes)
         val records = mutableListOf<String>()
-        val transport = OpenRouterDiagnosticTransport(fake, records::add)
+        val envelopes = mutableListOf<JsonObject>()
+        // This test proves the transport's bounded capture, not the out-of-process formatter, so
+        // the formatter is in-process and deterministic. The real formatter keeps its own coverage
+        // in actualFormatterUsesPureStdinMode and scripts/tests/openrouter-diagnostic-test.py.
+        val transport = OpenRouterDiagnosticTransport(fake, records::add, formatter = { envelope ->
+            envelopes += envelope
+            buildJsonObject { put("outcome", "oversized_response") }
+        })
         val original = IllegalStateException("fixture original failure")
         val thrown = assertFailsWith<IllegalStateException> {
             transport.execute(request()) { response ->
@@ -101,6 +113,10 @@ class OpenRouterDiagnosticTransportTest {
             }
         }
         assertSame(original, thrown)
+        val captured = java.util.Base64.getDecoder().decode(envelopes.single()["body_base64"]!!.jsonPrimitive.content)
+        assertEquals(65_537, captured.size)
+        assertTrue(captured.all { it == 'x'.code.toByte() })
+        assertEquals(true, envelopes.single()["body_complete"]!!.jsonPrimitive.boolean)
         assertTrue(records.single().contains("oversized_response"))
         assertFalse(records.single().contains("xxxxx"))
         assertEquals(1, fake.executions)
