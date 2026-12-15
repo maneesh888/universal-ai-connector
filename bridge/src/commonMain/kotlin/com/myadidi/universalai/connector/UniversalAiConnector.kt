@@ -2,10 +2,9 @@
 
 package com.myadidi.universalai.connector
 
-import com.myadidi.universalai.connector.contract.UniversalAiContentPart
-import com.myadidi.universalai.connector.contract.UniversalAiTarget
-import com.myadidi.universalai.connector.contract.UniversalAiContentRequest
 import com.myadidi.universalai.connector.contract.ProviderId
+import com.myadidi.universalai.connector.contract.UniversalAiContentPart
+import com.myadidi.universalai.connector.contract.UniversalAiContentRequest
 import com.myadidi.universalai.connector.contract.UniversalAiError
 import com.myadidi.universalai.connector.contract.UniversalAiErrorCategory
 import com.myadidi.universalai.connector.contract.UniversalAiErrorCode
@@ -14,6 +13,7 @@ import com.myadidi.universalai.connector.contract.UniversalAiRequest
 import com.myadidi.universalai.connector.contract.UniversalAiResponse
 import com.myadidi.universalai.connector.contract.UniversalAiStreamEvent
 import com.myadidi.universalai.connector.contract.UniversalAiStreamSequenceValidator
+import com.myadidi.universalai.connector.contract.UniversalAiTarget
 import com.myadidi.universalai.connector.contract.toUniversalAiException
 import com.myadidi.universalai.connector.internal.ConnectorEngine
 import com.myadidi.universalai.connector.internal.ConnectorResourceLease

@@ -239,7 +239,7 @@ private fun decodePart(element: JsonElement): UniversalAiContentPart {
             UniversalAiContentPart.Audio(
                 mimeType = part.string("mimeType"),
                 bytes = decodeBytes(part.string("data")),
-                durationMillis = part.optionalInt("durationMillis")?.toLong(),
+                durationMillis = part.optionalDurationMillis(),
             )
         }
         else -> throw semanticSerializationException("unsupported_content_kind", "/type", "The content kind is not supported.")
@@ -285,6 +285,18 @@ private fun JsonObject.optionalInt(name: String): Int? = optional(name)?.let {
     val number = it as? JsonPrimitive ?: malformedContent()
     if (number.isString) malformedContent()
     JsonNumberSemantics.toExactIntOrNull(number.content) ?: malformedContent()
+}
+
+/**
+ * Reads the optional audio duration hint. A mathematical integer outside the `Int` range is mapped
+ * to an out-of-range sentinel so the constructor reports `invalid_audio_duration` instead of a
+ * generic malformed-content failure; strings, fractions and non-numbers remain malformed.
+ */
+private fun JsonObject.optionalDurationMillis(): Long? = optional("durationMillis")?.let {
+    val number = it as? JsonPrimitive ?: malformedContent()
+    if (number.isString) malformedContent()
+    JsonNumberSemantics.toExactIntOrNull(number.content)?.toLong()
+        ?: if (JsonNumberSemantics.isMathematicalInteger(number.content)) Long.MAX_VALUE else malformedContent()
 }
 
 private fun malformedContent(): Nothing = throw SerializationException("Typed request content is malformed.")
