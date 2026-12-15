@@ -98,6 +98,20 @@ class UniversalAiContentRequestTests {
     }
 
     @Test
+    fun outOfRangeDurationHintsReportTheDurationCodeWhileNonIntegersStayMalformed() {
+        val wire = contentRequest(listOf(UniversalAiContentPart.Audio("audio/wav", byteArrayOf(1), 1_000))).toJson()
+        assertEquals(1_000L, (UniversalAiContentRequest.fromJson(wire).input.single().content.single() as UniversalAiContentPart.Audio).durationMillis)
+        listOf("60001", "5000000000", "1e100", "-5000000000", "0").forEach { value ->
+            val failure = assertFailsWith<Exception> { UniversalAiContentRequest.fromJson(wire.replace("\"durationMillis\":1000", "\"durationMillis\":$value")) }
+            assertEquals("invalid_audio_duration", failure.contractSemanticExceptionOrNull()?.code, value)
+        }
+        listOf("\"1000\"", "2.5", "null", "true").forEach { value ->
+            val failure = assertFailsWith<Exception> { UniversalAiContentRequest.fromJson(wire.replace("\"durationMillis\":1000", "\"durationMillis\":$value")) }
+            assertEquals(null, failure.contractSemanticExceptionOrNull(), value)
+        }
+    }
+
+    @Test
     fun constructorsRejectByteMimeRoleDimensionAndDurationViolations() {
         val unicodeBlank = assertFailsWith<IllegalArgumentException> {
             UniversalAiContentPart.Text("\u0085")

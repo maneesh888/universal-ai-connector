@@ -87,6 +87,22 @@ class UniversalAiMediaCapabilityTests {
         } finally { connector.close() }
     }
 
+    @Test
+    fun supportedEvidenceStillCannotLowerMediaIntoTheTextEngine() = runTest {
+        val engine = CountingEngine()
+        val supported = UniversalAiMediaCapabilityEvidence(UniversalAiCapabilitySupportState.SUPPORTED,
+            UniversalAiCapabilitySupportState.SUPPORTED, UniversalAiMediaHostReadiness.READY)
+        val connector = UniversalAiConnector(engine) { _, _, _ -> supported }
+        val request = UniversalAiContentRequest(target, listOf(UniversalAiContentInput(UniversalAiInputRole.User,
+            listOf(UniversalAiContentPart.Text("describe"), UniversalAiContentPart.Image("image/png", byteArrayOf(1))))))
+        try {
+            assertEquals(UniversalAiMediaCapabilityState.SUPPORTED, connector.mediaCapabilities(target, UniversalAiMediaHostReadiness.READY).imageInput.state)
+            assertEquals("unsupported_media", assertFailsWith<UniversalAiException> { connector.respond(request) }.error.code.rawValue)
+            assertEquals("unsupported_media", assertFailsWith<UniversalAiException> { connector.stream(request).toList() }.error.code.rawValue)
+            assertEquals(0, engine.calls)
+        } finally { connector.close() }
+    }
+
     private class CountingEngine : ConnectorEngine {
         var calls = 0
         override suspend fun respond(request: UniversalAiRequest): UniversalAiResponse { calls++; error("Unexpected dispatch") }
