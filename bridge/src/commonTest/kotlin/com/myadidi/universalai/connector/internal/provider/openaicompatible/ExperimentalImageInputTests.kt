@@ -125,15 +125,17 @@ class ExperimentalImageInputTests {
     @Test
     fun cancellationDuringDispatchCleansUpOnceWithoutRetry() = runTest {
         val entered = CompletableDeferred<Unit>()
+        val cleaned = CompletableDeferred<Unit>()
         var cleanup = 0
         val engine = MockEngine {
             entered.complete(Unit)
-            try { awaitCancellation() } finally { cleanup++ }
+            try { awaitCancellation() } finally { cleanup++; cleaned.complete(Unit) }
         }
         Fixture(engine).use { fixture ->
             val operation = async { fixture.connector.respond(request()) }
             entered.await()
             operation.cancelAndJoin()
+            withContext(Dispatchers.Default) { withTimeout(10_000) { cleaned.await() } }
             assertEquals(1, cleanup)
             assertEquals(1, fixture.credentials)
         }
@@ -142,16 +144,18 @@ class ExperimentalImageInputTests {
     @Test
     fun closeCancelsActiveMediaAndRejectsSubsequentRequests() = runTest {
         val entered = CompletableDeferred<Unit>()
+        val cleaned = CompletableDeferred<Unit>()
         var cleanup = 0
         val engine = MockEngine {
             entered.complete(Unit)
-            try { awaitCancellation() } finally { cleanup++ }
+            try { awaitCancellation() } finally { cleanup++; cleaned.complete(Unit) }
         }
         Fixture(engine).use { fixture ->
             val operation = async { fixture.connector.respond(request()) }
             entered.await()
             fixture.connector.close()
             assertFailsWith<CancellationException> { operation.await() }
+            withContext(Dispatchers.Default) { withTimeout(10_000) { cleaned.await() } }
             assertEquals(1, cleanup)
             assertFailsWith<UniversalAiException> { fixture.connector.respond(request()) }
             assertEquals(1, fixture.credentials)
