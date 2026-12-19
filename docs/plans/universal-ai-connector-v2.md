@@ -371,8 +371,10 @@ The separate [on-device research and delivery goals](on-device-model-integration
 OS models and downloaded runtimes, with source dates, platform questions and independent acceptance
 goals. Research does not activate either milestone.
 
-P11 is future work after P10 and remains `Not started`. A separate activation change must define
-bounded work packages and make P11 the sole milestone marked `In progress` before implementation.
+P11 is future work after P10 and remains `Not started`. It does not waive the unfinished P8 and P9
+gates: the [on-device plan](on-device-model-integration.md) requires P8, P9 and P10 to be complete
+before activation. A separate activation change must define bounded work packages and make P11 the
+sole milestone marked `In progress` before implementation.
 Recording this milestone has `Milestone effect: none`; it does not activate native inference or
 change P8 distribution, P9 alpha-release, or P10 multimodal acceptance.
 

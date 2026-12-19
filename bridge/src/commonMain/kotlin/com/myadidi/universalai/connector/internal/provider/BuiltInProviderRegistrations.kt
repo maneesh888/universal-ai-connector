@@ -60,7 +60,7 @@ internal val OPENAI_PROVIDER_CAPABILITY_PROFILE =
 
 internal val OPENAI_UNKNOWN_MODEL_CAPABILITIES =
     UniversalAiCapabilitySet.of(
-                *UNSUPPORTED_MEDIA_CAPABILITIES,
+        *UNSUPPORTED_MEDIA_CAPABILITIES,
         UniversalAiCapabilityName.StructuredOutput to
             UniversalAiCapabilityDeclaration(
                 support = UniversalAiCapabilitySupport.Unknown,
@@ -115,7 +115,7 @@ internal val OPENROUTER_PROVIDER_CAPABILITY_PROFILE =
 
 internal val OPENROUTER_UNKNOWN_MODEL_CAPABILITIES =
     UniversalAiCapabilitySet.of(
-                *UNSUPPORTED_MEDIA_CAPABILITIES,
+        *UNSUPPORTED_MEDIA_CAPABILITIES,
         UniversalAiCapabilityName.StructuredOutput to
             UniversalAiCapabilityDeclaration(
                 support = UniversalAiCapabilitySupport.Unknown,
@@ -141,7 +141,7 @@ internal val OPENAI_COMPATIBLE_PROVIDER_CAPABILITY_PROFILE =
 
 internal val OPENAI_COMPATIBLE_UNKNOWN_MODEL_CAPABILITIES =
     UniversalAiCapabilitySet.of(
-                *UNSUPPORTED_MEDIA_CAPABILITIES,
+        *UNSUPPORTED_MEDIA_CAPABILITIES,
         UniversalAiCapabilityName.StructuredOutput to
             UniversalAiCapabilityDeclaration(
                 support = UniversalAiCapabilitySupport.Unknown,
@@ -150,7 +150,7 @@ internal val OPENAI_COMPATIBLE_UNKNOWN_MODEL_CAPABILITIES =
 
 internal val ANTHROPIC_UNKNOWN_MODEL_CAPABILITIES =
     UniversalAiCapabilitySet.of(
-                *UNSUPPORTED_MEDIA_CAPABILITIES,
+        *UNSUPPORTED_MEDIA_CAPABILITIES,
         UniversalAiCapabilityName.StructuredOutput to
             UniversalAiCapabilityDeclaration(
                 support = UniversalAiCapabilitySupport.Unknown,
