@@ -1,13 +1,13 @@
 # P10 local image proof of concept
 
-Date: 2026-11-09. Base: `d6c586357097b9de1b390f3ec64396205bf2df31`.
+Date: 2026-11-09 (experiment); rebased onto merged P10-A (`8e98557`) on 2026-12-19.
 
 ## Scope and status
 
-This is an experimental implementation on `feature/p10b-image-poc`, layered on the unpublished
-P10-A foundation. It does not close P10-A, activate production P10-B support, complete P10, or
-activate the P11 native/mobile runtime track. Normal Kotlin and Swift clients continue to report
-media unsupported and reject it before credentials or network dispatch.
+This is an experimental, internal-only image path layered on the merged P10-A foundation. It does
+not complete P10-B, activate production image support, complete P10, or activate the P11 native/mobile
+runtime track. Normal Kotlin and Swift clients continue to report media unsupported and reject it
+before credentials or network dispatch.
 
 The experiment extends the internal engine seam and the existing OpenAI-compatible adapter with
 one non-streaming image request path. Its opt-in JVM harness supplies independently checked
@@ -79,6 +79,10 @@ evidence, model substitution, cancellation, close, repeated/concurrent requests,
 redirect. Existing contract tests continue to own size, role and aggregate bounds.
 
 ## Observed results
+
+Historical record: the live run below used a local Ollama runtime and model that are not installed on
+the current development machine, and it has not been repeated since the rebase. Deterministic tests
+run on every change; the live proof is not re-established by this document.
 
 On 2026-11-09 the explicit local task passed all three image assertions through the connector,
 with no retry. Runtime/model/digest checks passed before each request and after the run. The JVM
