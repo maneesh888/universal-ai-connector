@@ -128,10 +128,15 @@ class UniversalAiConnector private constructor(
             throw failure.toUniversalAiException()
         }
 
-    /** Typed request-family 2; media currently fails locally before engine/credential dispatch. */
+    /** Typed request-family 2. Media requires current evidence before any engine/credential dispatch. */
     suspend fun respond(request: UniversalAiContentRequest): UniversalAiResponse =
         try {
-            runWhileOpen { engine.respond(prepareContent(request)) }
+            runWhileOpen {
+                val operations = contentOperations(request)
+                checkMedia(request.target, operations)
+                if (operations.isEmpty()) engine.respond(request.toTextRequest())
+                else engine.respond(request)
+            }
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: Throwable) {

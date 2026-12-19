@@ -58,7 +58,7 @@ internal data class OpenAiCompatibleJsonSchemaWire(
 @Serializable
 internal data class OpenAiCompatibleMessageWire(
     val role: String,
-    val content: String,
+    val content: JsonElement,
 )
 
 @Serializable

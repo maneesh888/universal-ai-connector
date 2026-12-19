@@ -40,10 +40,12 @@ internal fun createDefaultKtorTransport(
 internal fun createKtorTransport(
     httpEngine: HttpClientEngine,
     timeouts: ConnectorTransportTimeouts = ConnectorTransportTimeouts(),
+    followRedirects: Boolean = true,
 ): ConnectorTransport =
     KtorConnectorTransport(
         httpClient =
             HttpClient(httpEngine) {
+                this.followRedirects = followRedirects
                 install(HttpTimeout)
             },
         timeouts = timeouts,
